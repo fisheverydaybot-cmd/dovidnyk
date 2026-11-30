@@ -7,7 +7,7 @@
 - Текст довідника: `src/content.md` (з документа «Довідник НАССР для працівників магазинів»).
 - Зібрати сайт: `python3 src/build.py .` (створює `index.html` у корені).
 - Згенерувати PDF бланків (для друку з телефона): `node src/gen_pdf.js .` (потрібен Playwright; створює папку `pdf/`).
-- Картки продукції для покупців (QR на етикетці): дані в `src/products.py`, зібрати `python3 src/gen_products.py .` (потрібен пакет segno). Створює `p/<id>/`, список `p/` і аркуш QR `p/qr.html`.
+- Картки продукції для покупців (QR на етикетці): дані в `src/products.py`, зібрати `python3 src/gen_products.py .` (потрібен пакет segno). Створює `p/<id>/`, список `p/` («Картки риби»: пошук, групи за рибою / за обробкою) і аркуш QR `p/qr.html`, а також `src/cards.json` — його `src/build.py` вставляє в довідник (плитка «Картки риби» і картки в пошуку). Після зміни карток запускайте спершу gen_products.py, потім build.py.
 - Довідка про рибу (родина, де ловлять, користь) — `FISH` у `src/products.py`; картка показує її і список інших продуктів з цієї риби.
 - Етикетки цеху (Zebra LP 2824 Plus, 57×41 мм) з QR на картку: дані в `src/etyketky.py`, зібрати `python3 src/gen_etyketky.py <папка>` (pillow, reportlab, segno; шрифт Carlito). Створює PDF, ZPL і PNG кожної етикетки; з `--site vyrobnytstvo/etyketky` ще й сторінку «Етикетки» в довіднику цеху (пошук і друк на Zebra).
 - QR-генератор: qrcode-generator (Kazuhiko Arase, MIT).
