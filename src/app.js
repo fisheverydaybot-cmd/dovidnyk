@@ -199,6 +199,7 @@ function viewHome() {
     return '<a class="tile" href="#' + s.id + '"><span class="ico">' + (ICONS[s.num] || '•') + '</span><span>' + esc(s.name) + '</span><small>' + s.qs.length + ' питань</small></a>';
   }).join('') +
   '<a class="tile alt" href="#blanky"><span class="ico">🖨</span><span>Бланки для друку</span><small>' + FORMS.length + ' бланків</small></a>' +
+  (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/"><span class="ico">🐟</span><span>Картки риби</span><small>' + CARDS.length + ' описів продукції</small></a>' : '') +
   '<a class="tile alt" href="#yak"><span class="ico">ℹ️</span><span>Як користуватися</span><small>і QR-наклейки</small></a></div>';
   main.innerHTML = h;
 }
@@ -308,9 +309,15 @@ function viewSearch(term) {
     return { q: q, s: score };
   }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
   var fh = FORMS.filter(function (f) { return words.every(function (w) { return f.title.toLowerCase().indexOf(w.slice(0, Math.max(3, w.length - 2))) >= 0; }); });
+  var ch = typeof CARDS === 'undefined' ? [] : CARDS.filter(function (c) {
+    var k = (c.n + ' ' + c.f + ' ' + c.c).toLowerCase().replace(/[ʼ’'`]/g, "'");
+    return words.every(function (w) { w = w.replace(/[ʼ’'`]/g, "'"); return k.indexOf(w.length > 5 ? w.slice(0, w.length - 2) : w) >= 0; });
+  });
   var h = '<h2>Пошук: «' + esc(term) + '»</h2>';
-  if (!hits.length && !fh.length) h += '<p>Нічого не знайдено. Спробуйте інше слово або <a href="#">перегляньте розділи</a>.</p>';
+  if (!hits.length && !fh.length && !ch.length) h += '<p>Нічого не знайдено. Спробуйте інше слово або <a href="#">перегляньте розділи</a>.</p>';
   h += '<ul class="qlist">' + hits.map(function (x) { return '<li><a href="#q-' + x.q.id + '">' + esc(x.q.title) + '<small>' + esc(x.q.section.name) + '</small></a></li>'; }).join('') + '</ul>';
+  if (ch.length) h += '<h3 class="more">Картки риби</h3><ul class="qlist">' + ch.slice(0, 12).map(function (c) { return '<li><a href="p/' + c.id + '/">' + esc(c.n) + '<small>' + esc(c.c) + '</small></a></li>'; }).join('') + '</ul>' +
+    (ch.length > 12 ? '<p><a href="p/#q=' + encodeURIComponent(term) + '">Усі картки за запитом «' + esc(term) + '» (' + ch.length + ')</a></p>' : '');
   if (fh.length) h += '<h3 class="more">Бланки</h3><div class="forms-row">' + fh.map(function (f) { return '<button class="chip" data-print="' + f.id + '">🖨 ' + esc(f.title) + '</button>'; }).join('') + '</div>';
   main.innerHTML = h;
 }

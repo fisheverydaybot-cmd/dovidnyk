@@ -6,6 +6,8 @@ t=open(f'{d}/template.html').read()
 md=open(f'{d}/content.md').read()
 qr=open(f'{d}/package/qrcode.js').read()
 app=open(f'{d}/app.js').read()
+# список карток риби (p/) для плитки й пошуку; створює src/gen_products.py
+if os.path.exists(f'{d}/cards.json'): app='var CARDS = '+json.dumps(json.load(open(f'{d}/cards.json')),ensure_ascii=False)+';\n'+app
 for x in (md,qr,app): assert '</script' not in x.lower()
 html=t.replace('__CONTENT__',md).replace('__QRLIB__',qr).replace('__APP__',app)
 open(f'{out}/index.html','w').write(html)

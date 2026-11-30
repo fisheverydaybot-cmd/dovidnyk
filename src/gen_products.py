@@ -108,14 +108,64 @@ for p in P:
     q.save(f'{out}/p/qr/{p["id"]}.svg', scale=4, border=2)
     q.save(f'{out}/p/qr/{p["id"]}.png', scale=12, border=2)
 
-groups = {}
+# список карток p/ : пошук + групи «за рибою» / «за обробкою» (для продавців без QR)
+PROC = [('hk', 'Гарячого копчення', ['гарячого копч']), ('khk', 'Холодного копчення', ['холодного копч']),
+        ('vyal', 'Вʼялена', ["в'ял", 'вял']), ('sol', 'Солона', ['сильносол', 'прян', 'солон', 'солоні', 'посол', 'солен']),
+        ('mar', 'Маринована, в олії, у заливці', ['маринов', 'маринад', 'в олії', 'заливц', 'соус']),
+        ('sylno', 'Сильносолені напівфабрикати морожені', []), ('moroz', 'Напівфабрикати морожені', ['заморож', 'морожен']), ('inshe', 'Рулети, шинка, інше', [])]
+PROC_ORDER = ['hk', 'khk', 'vyal', 'sol', 'mar', 'sylno', 'moroz', 'inshe']
+def proc(p):
+    n = (p['name'] + ' ' + p['category']).lower().replace('ʼ', "'").replace('’', "'")
+    if 'сильносол' in n or 'сильного посолу' in n: return 'sylno'  # сильносолені напівфабрикати морожені
+    for k, _, words in PROC:
+        if any(w in n for w in words): return k
+    return 'inshe'
+PNAME = {k: t for k, t, _ in PROC}
+
+def li(p, sub):
+    key = ' '.join([p['name'], FISH[p['fk']]['name'], FISH[p['fk']]['latin'], p['category']]).lower()
+    return f'<li data-k="{e(key)}"><a href="{p["id"]}/">{e(p["name"])}<small>{e(sub)}</small></a></li>'
+
+by_fish = {}
 for p in P:
-    groups.setdefault(p['fk'], []).append(p)
-lst = '<h1>Наша продукція</h1>' + ''.join(
-    f'<h2>{e(FISH[k]["name"])}</h2><ul class="list">' + ''.join(
-        f'<li><a href="{p["id"]}/">{e(p["name"])}<small>{e(p["category"])}</small></a></li>' for p in ps) + '</ul>'
-    for k, ps in groups.items())
-open(f'{out}/p/index.html', 'w').write(page('Наша продукція', lst, back=False))
+    by_fish.setdefault(p['fk'], []).append(p)
+fish_keys = sorted(by_fish, key=lambda k: FISH[k]['name'].lower())
+by_proc = {}
+for p in P:
+    by_proc.setdefault(proc(p), []).append(p)
+
+def grp(title, items): return f'<section class="g"><h2>{e(title)} <span class="cnt">{len(items)}</span></h2><ul class="list">' + ''.join(items) + '</ul></section>'
+v_fish = ''.join(grp(FISH[k]['name'], [li(p, PNAME[proc(p)]) for p in by_fish[k]]) for k in fish_keys)
+v_proc = ''.join(grp(PNAME[k], [li(p, FISH[p['fk']]['name']) for p in sorted(by_proc[k], key=lambda x: x['name'].lower())])
+                 for k in PROC_ORDER if k in by_proc)
+
+LIST_CSS = """<style>.srch{width:100%;font:inherit;padding:12px 14px;border:1px solid #b9c7cf;border-radius:12px;background:#fff;margin:8px 0 10px}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1;font:inherit;font-weight:600;padding:9px 10px;border-radius:10px;border:1px solid #b9c7cf;background:#fff;color:#0b5d7a;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#0b5d7a;color:#fff;border-color:#0b5d7a}.cnt{font-weight:400;color:#8a97a1}
+.back{display:inline-block;margin:0 0 6px;color:#0b5d7a;font-weight:600;text-decoration:none}#none{display:none}</style>"""
+LIST_JS = r"""<script>(function(){
+var q=document.getElementById('q'),vs={fish:document.getElementById('v-fish'),proc:document.getElementById('v-proc')},none=document.getElementById('none'),cur='fish';
+try{if(localStorage.getItem('cards-view')==='proc')cur='proc'}catch(x){}
+function norm(s){return s.toLowerCase().replace(/[ʼ’'`]/g,"'").replace(/ё/g,'е')}
+function apply(){var t=norm(q.value.trim()),ws=t.split(/\s+/).filter(Boolean),any=0;
+ for(var k in vs){vs[k].hidden=(k!==cur);document.querySelector('[data-v='+k+']').setAttribute('aria-pressed',k===cur)}
+ vs[cur].querySelectorAll('section.g').forEach(function(g){var n=0;g.querySelectorAll('li').forEach(function(l){var key=norm(l.getAttribute('data-k'));
+  var ok=ws.every(function(w){var st=w.length>5?w.slice(0,w.length-2):w;return key.indexOf(st)>=0});l.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});
+ none.style.display=any?'none':'block'}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-v');try{localStorage.setItem('cards-view',cur)}catch(x){}apply()}});
+q.addEventListener('input',apply);var m=location.hash.match(/^#q=(.*)$/);if(m){q.value=decodeURIComponent(m[1])}apply();
+})();</script>"""
+lst = (LIST_CSS + '<a class="back noprint" href="../">← Довідник НАССР</a><h1>Картки риби</h1>'
+       f'<p class="note">Опис кожного нашого продукту — як за QR-кодом на етикетці. {len(P)} карток. Знайдіть за назвою риби або способом обробки.</p>'
+       '<input id="q" class="srch" type="search" placeholder="Пошук: скумбрія, копчення, вʼялена…" autocomplete="off">'
+       '<div class="tabs"><button type="button" data-v="fish">За рибою</button><button type="button" data-v="proc">За обробкою</button></div>'
+       f'<div id="v-fish">{v_fish}</div><div id="v-proc" hidden>{v_proc}</div><p id="none">Нічого не знайдено. Спробуйте інше слово.</p>' + LIST_JS)
+open(f'{out}/p/index.html', 'w').write(page('Картки риби', lst, back=False))
+
+# короткий список карток для пошуку в головному довіднику (src/build.py вставляє його в app.js)
+import json
+open(f'{os.path.dirname(os.path.abspath(__file__))}/cards.json', 'w').write(json.dumps(
+    [{'id': p['id'], 'n': p['name'], 'f': FISH[p['fk']]['name'], 'c': PNAME[proc(p)]} for p in P], ensure_ascii=False, indent=0))
 
 sheet = ('<div class="noprint"><h1>QR-коди для етикеток</h1><p class="note">Для персоналу. Кожен код веде на картку товару. '
          'Окремий файл коду (PNG/SVG) — натисніть на назву.</p><p><button class="btn" onclick="print()">Друкувати аркуш</button></p></div><div class="sheet">' +
