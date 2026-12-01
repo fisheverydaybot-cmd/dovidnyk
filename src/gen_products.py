@@ -54,13 +54,15 @@ def nutr_table(p):
             else 'На 100 г продукту. Орієнтовні дані за довідковими таблицями.')
     return t + f'</table><p class="note">{note}</p>'
 
+PCAP = {p['id']: p['prod_cap'] for p in P if p.get('prod_cap')}  # свій підпис фото (напр. свіжоморожена риба — це не «готовий продукт»)
 def prod_photo(pid):
     # фото готового продукту: p/img/prod/<id продукту>.jpg, показується одразу під назвою
     for ext in ('jpg', 'jpeg', 'png', 'webp'):
         fn = f'{out}/p/img/prod/{pid}.{ext}'
         if os.path.exists(fn):
             v = hashlib.md5(open(fn, 'rb').read()).hexdigest()[:8]
-            return f'<figure class="pp"><img src="../img/prod/{pid}.{ext}?v={v}" alt="Готовий продукт" loading="lazy"><figcaption>Готовий продукт</figcaption></figure>'
+            cap = e(PCAP.get(pid, 'Готовий продукт'))
+            return f'<figure class="pp"><img src="../img/prod/{pid}.{ext}?v={v}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
     return ''
 
 # окреме фото сировини для конкретного продукту: p/img/syr/<id>.jpg, підпис — SYR_CAP[id]; інакше спільне фото риби
@@ -112,10 +114,12 @@ for p in P:
 PROC = [('hk', 'Гарячого копчення', ['гарячого копч']), ('khk', 'Холодного копчення', ['холодного копч']),
         ('vyal', 'Вʼялена', ["в'ял", 'вял']), ('sol', 'Солона', ['сильносол', 'прян', 'солон', 'солоні', 'посол', 'солен']),
         ('mar', 'Маринована, в олії, у заливці', ['маринов', 'маринад', 'в олії', 'заливц', 'соус']),
+        ('svizh', 'Свіжоморожена риба', []),
         ('sylno', 'Сильносолені напівфабрикати морожені', []), ('moroz', 'Напівфабрикати морожені', ['заморож', 'морожен']), ('inshe', 'Рулети, шинка, інше', [])]
-PROC_ORDER = ['hk', 'khk', 'vyal', 'sol', 'mar', 'sylno', 'moroz', 'inshe']
+PROC_ORDER = ['hk', 'khk', 'vyal', 'sol', 'mar', 'svizh', 'sylno', 'moroz', 'inshe']
 def proc(p):
     n = (p['name'] + ' ' + p['category']).lower().replace('ʼ', "'").replace('’', "'")
+    if 'свіжоморож' in n: return 'svizh'  # свіжоморожена риба від постачальника (не напівфабрикат цеху)
     if 'сильносол' in n or 'сильного посолу' in n: return 'sylno'  # сильносолені напівфабрикати морожені
     for k, _, words in PROC:
         if any(w in n for w in words): return k
