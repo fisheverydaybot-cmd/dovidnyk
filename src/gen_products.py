@@ -138,14 +138,16 @@ by_proc = {}
 for p in P:
     by_proc.setdefault(proc(p), []).append(p)
 
-def grp(title, items): return f'<section class="g"><h2>{e(title)} <span class="cnt">{len(items)}</span></h2><ul class="list">' + ''.join(items) + '</ul></section>'
+def grp(title, items, gid=''): return f'<section class="g"{gid}><h2>{e(title)} <span class="cnt">{len(items)}</span></h2><ul class="list">' + ''.join(items) + '</ul></section>'
 v_fish = ''.join(grp(FISH[k]['name'], [li(p, PNAME[proc(p)]) for p in by_fish[k]]) for k in fish_keys)
-v_proc = ''.join(grp(PNAME[k], [li(p, FISH[p['fk']]['name']) for p in sorted(by_proc[k], key=lambda x: x['name'].lower())])
+v_proc = ''.join(grp(PNAME[k], [li(p, FISH[p['fk']]['name']) for p in sorted(by_proc[k], key=lambda x: x['name'].lower())], f' id="g-{k}"')
                  for k in PROC_ORDER if k in by_proc)
 
 LIST_CSS = """<style>.srch{width:100%;font:inherit;padding:12px 14px;border:1px solid #b9c7cf;border-radius:12px;background:#fff;margin:8px 0 10px}
 .tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1;font:inherit;font-weight:600;padding:9px 10px;border-radius:10px;border:1px solid #b9c7cf;background:#fff;color:#0b5d7a;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#0b5d7a;color:#fff;border-color:#0b5d7a}.cnt{font-weight:400;color:#8a97a1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.chips a{font-size:14px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid #b9c7cf;background:#fff;color:#0b5d7a;text-decoration:none}
+.chips a.on{background:#0b5d7a;color:#fff;border-color:#0b5d7a}
 .back{display:inline-block;margin:0 0 6px;color:#0b5d7a;font-weight:600;text-decoration:none}#none{display:none}</style>"""
 LIST_JS = r"""<script>(function(){
 var q=document.getElementById('q'),vs={fish:document.getElementById('v-fish'),proc:document.getElementById('v-proc')},none=document.getElementById('none'),cur='fish';
@@ -158,9 +160,13 @@ function apply(){var t=norm(q.value.trim()),ws=t.split(/\s+/).filter(Boolean),an
  none.style.display=any?'none':'block'}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-v');try{localStorage.setItem('cards-view',cur)}catch(x){}apply()}});
 q.addEventListener('input',apply);var m=location.hash.match(/^#q=(.*)$/);if(m){q.value=decodeURIComponent(m[1])}apply();
+function grpGo(){var g=location.hash.match(/^#g=([a-z]+)$/);document.querySelectorAll('.chips a').forEach(function(a){a.classList.toggle('on',!!g&&a.getAttribute('href')==='#g='+g[1])});if(!g)return;
+ cur='proc';q.value='';apply();var el=document.getElementById('g-'+g[1]);if(el)el.scrollIntoView()}
+window.addEventListener('hashchange',grpGo);grpGo();
 })();</script>"""
 lst = (LIST_CSS + '<a class="back noprint" href="../">← Довідник НАССР</a><h1>Картки риби</h1>'
        f'<p class="note">Опис кожного нашого продукту — як за QR-кодом на етикетці. {len(P)} карток. Знайдіть за назвою риби або способом обробки.</p>'
+       '<div class="chips">' + ''.join(f'<a href="#g={k}">{e(PNAME[k])}</a>' for k in PROC_ORDER if k in by_proc) + '</div>'
        '<input id="q" class="srch" type="search" placeholder="Пошук: скумбрія, копчення, вʼялена…" autocomplete="off">'
        '<div class="tabs"><button type="button" data-v="fish">За рибою</button><button type="button" data-v="proc">За обробкою</button></div>'
        f'<div id="v-fish">{v_fish}</div><div id="v-proc" hidden>{v_proc}</div><p id="none">Нічого не знайдено. Спробуйте інше слово.</p>' + LIST_JS)

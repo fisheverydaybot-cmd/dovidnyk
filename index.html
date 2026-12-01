@@ -273,6 +273,8 @@ body.pv-open{overflow:hidden}
 - Ознаки, що риба вже розморожувалась: риба злиплася в грудку, у пакеті сніг або лід, блок деформований, жовті плями на шкірі. Таку рибу не приймаємо, складаємо акт.
 - Одразу ставимо в морозильник. На столі чи підлозі товар не стоїть.
 
+**Картки свіжомороженої риби** (що це за риба і як готувати, для покупців): [Бротола тушка без голови](p/brotola-svizh/) · [Камбала з головою](p/kambala-svizh/). Усі — у «Картках риби», група «Свіжоморожена риба».
+
 **2. Зберігання** (з нашої блок-схеми реалізації мороженої риби)
 
 | Температура | Скільки можна зберігати |
@@ -3272,6 +3274,7 @@ function viewHome() {
   }).join('') +
   '<a class="tile alt" href="#blanky"><span class="ico">🖨</span><span>Бланки для друку</span><small>' + FORMS.length + ' бланків</small></a>' +
   (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/"><span class="ico">🐟</span><span>Картки риби</span><small>' + CARDS.length + ' описів продукції</small></a>' : '') +
+  (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/#g=svizh"><span class="ico">❄️</span><span>Свіжоморожена риба</span><small>' + CARDS.filter(function (c) { return c.c === 'Свіжоморожена риба'; }).length + ' карток</small></a>' : '') +
   '<a class="tile alt" href="#yak"><span class="ico">ℹ️</span><span>Як користуватися</span><small>і QR-наклейки</small></a></div>';
   main.innerHTML = h;
 }
