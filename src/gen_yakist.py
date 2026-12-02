@@ -1,0 +1,66 @@
+# python3 src/gen_yakist.py <siteDir> — сторінка «Документи про якість» (yakist/index.html) з даних src/yakist.py
+import os, sys, html, json, importlib.util
+d = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('yakist', os.path.join(d, 'yakist.py'))
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
+e = html.escape
+
+CSS = """*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2730;background:#f4f7f8}
+header{background:#0b5d7a;color:#fff;padding:14px 16px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:19px}header small{display:block;opacity:.8;font-size:13px}
+main{max-width:680px;margin:0 auto;padding:16px 14px 50px}h1{font-size:26px;line-height:1.25;margin:4px 0 6px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#5b6873;margin:20px 0 6px}.cnt{font-weight:400;color:#8a97a1}
+.note{font-size:14px;color:#5b6873}.back{display:inline-block;margin:0 0 6px;color:#0b5d7a;font-weight:600;text-decoration:none}
+.srch{width:100%;font:inherit;padding:12px 14px;border:1px solid #b9c7cf;border-radius:12px;background:#fff;margin:8px 0 6px}
+.doc{background:#fff;border:1px solid #d7dee3;border-radius:14px;padding:12px 14px;margin-bottom:10px}.doc:target{border-color:#0b5d7a;box-shadow:0 0 0 2px #0b5d7a33}
+.doc b{display:block;line-height:1.3}.doc .sum{font-size:14px;color:#3d4a55;margin-top:4px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.acts a,.acts button{flex:1;min-width:96px;text-align:center;font:inherit;font-size:15px;font-weight:600;padding:9px 8px;border-radius:10px;border:1px solid #0b5d7a;background:#fff;color:#0b5d7a;text-decoration:none;cursor:pointer}
+.acts a.main{background:#0b5d7a;color:#fff}.ok{font-size:13px;color:#2c7a3f;margin-top:6px;min-height:0}
+.tip{background:#e8f2f5;border-radius:12px;padding:10px 14px;font-size:15px;margin:10px 0}#none{display:none}"""
+
+JS = r"""<script>(function(){
+var coarse=matchMedia('(pointer:coarse)').matches;
+function msg(b,t){var o=b.closest('.doc').querySelector('.ok');o.textContent=t;setTimeout(function(){o.textContent=''},4000)}
+async function share(b){var u=b.getAttribute('data-u'),n=b.getAttribute('data-n'),abs=new URL(u,location.href).href;
+ try{var r=await fetch(u),bl=await r.blob(),f=new File([bl],n+'.pdf',{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return}}catch(x){if(x&&x.name==='AbortError')return}
+ if(navigator.share){try{await navigator.share({title:n,url:abs})}catch(x){}return}
+ try{await navigator.clipboard.writeText(abs);msg(b,'Посилання скопійовано — вставте його в Viber чи пошту.')}catch(x){window.open(u,'_blank')}}
+function prn(b){if(coarse){share(b);return}
+ var f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0';f.src=b.getAttribute('data-u');
+ f.onload=function(){setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(x){window.open(b.getAttribute('data-u'),'_blank')}},300)};document.body.appendChild(f)}
+document.querySelectorAll('[data-a=share]').forEach(function(b){b.onclick=function(){share(b)}});
+document.querySelectorAll('[data-a=print]').forEach(function(b){b.onclick=function(){prn(b)}});
+var q=document.getElementById('q'),none=document.getElementById('none');
+function norm(s){return s.toLowerCase().replace(/[ʼ’'`]/g,"'").replace(/ё/g,'е')}
+q.addEventListener('input',function(){var ws=norm(q.value.trim()).split(/\s+/).filter(Boolean),any=0;
+ document.querySelectorAll('section.g').forEach(function(g){var n=0;g.querySelectorAll('.doc').forEach(function(x){var k=norm(x.getAttribute('data-k'));
+  var ok=ws.every(function(w){var st=w.length>5?w.slice(0,w.length-2):w;return k.indexOf(st)>=0});x.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});none.style.display=any?'none':'block'});
+})();</script>"""
+
+def doc(x):
+    u = f'd/{x["id"]}.pdf'; n = 'Документ про якість — ' + x['title']
+    sz = os.path.getsize(f'{out}/yakist/{u}') // 1024
+    return (f'<div class="doc" id="{x["id"]}" data-k="{e(x["title"] + " " + x.get("sum", ""))}"><b>{e(x["title"])}</b>'
+            + (f'<div class="sum">{e(x["sum"])}</div>' if x.get('sum') else '')
+            + f'<div class="acts"><a class="main" href="{u}" target="_blank" rel="noopener">Показати</a>'
+              f'<button type="button" data-a="share" data-u="{u}" data-n="{e(n)}">Поділитися</button>'
+              f'<button type="button" data-a="print" data-u="{u}" data-n="{e(n)}">Друкувати</button></div>'
+              f'<div class="ok"></div></div>')
+
+body = ('<a class="back" href="../">← Довідник НАССР</a><h1>Документи про якість</h1>'
+        f'<p class="note">Декларації виробника і сертифікати від постачальників: країна, дата виробництва, термін придатності, температура зберігання. Оновлено {e(m.UPDATED)}, оновлюємо раз на 2 тижні.</p>'
+        '<div class="tip"><b>Покупець питає, звідки риба і якої вона якості?</b> Знайдіть товар і натисніть <b>Показати</b> — документ відкриється на весь екран. '
+        '<b>Поділитися</b> — надіслати файл покупцю у Viber, Telegram чи поштою. <b>Друкувати</b> — на телефоні відкриється меню «Поділитися», там виберіть «Друк».</div>'
+        '<input id="q" class="srch" type="search" placeholder="Пошук: камбала, лосось, ікра…" autocomplete="off">'
+        + ''.join(f'<section class="g"><h2>{e(t)} <span class="cnt">{sum(1 for x in m.DOCS if x["group"] == g)}</span></h2>'
+                  + ''.join(doc(x) for x in m.DOCS if x['group'] == g) + '</section>' for g, t in m.GROUPS)
+        + '<p id="none">Нічого не знайдено. Спробуйте інше слово або спитайте керівника.</p>' + JS)
+page = f"""<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документи про якість · Риба Щодня</title><meta name="theme-color" content="#0b5d7a"><style>{CSS}</style></head><body>
+<header><a href="../">🐟 Довідник НАССР</a><small>Риба Щодня · документи про якість</small></header><main>{body}</main></body></html>"""
+os.makedirs(f'{out}/yakist', exist_ok=True)
+open(f'{out}/yakist/index.html', 'w').write(page)
+# для плитки на головній і посилань з карток (src/build.py вставляє в app.js)
+open(f'{d}/yakist.json', 'w').write(json.dumps({'n': len(m.DOCS), 'cards': {c: x['id'] for x in m.DOCS for c in x.get('cards', [])}}, ensure_ascii=False))
+print('yakist', len(m.DOCS))

@@ -19,3 +19,7 @@
 - Текст: `src/vyrobnytstvo/content.md`, бланки і цех: `src/vyrobnytstvo/data.js`, блок-схеми: `src/vyrobnytstvo/img/`.
 - Рушій спільний з довідником магазинів (`src/app.js`, `src/template.html`).
 - Зібрати: `python3 src/vyrobnytstvo/build.py vyrobnytstvo`, PDF бланків: `node src/vyrobnytstvo/gen_pdf.js vyrobnytstvo`.
+
+## Документи про якість (yakist/)
+
+- Декларації виробника і сертифікати постачальників для продавців: показати покупцю, поділитися файлом, надрукувати. Список — `src/yakist.py`, файли — `yakist/d/<id>.pdf` (сторінки повернуті, стиснуті до ~100 КБ). Зібрати: `python3 src/gen_yakist.py .`, потім `python3 src/build.py .` (плитка на головній). Оновлення — раз на 2 тижні.
