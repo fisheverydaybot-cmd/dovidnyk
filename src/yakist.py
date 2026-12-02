@@ -14,7 +14,7 @@ DOCS = [
     {'id': 'oseledets-file', 'title': 'Оселедець філе', 'group': 'ryba'},
     {'id': 'oseledets-matie', 'title': 'Оселедець Матьє', 'group': 'ryba'},
     {'id': 'pangasius-file', 'title': 'Пангасіус філе с/м', 'group': 'ryba'},
-    {'id': 'pangasius-navico', 'title': 'Пангасіус філе і стейк с/м — Nam Viet (NAVICO), через Комбінат-Черкаси', 'group': 'ryba', 'cards': ['pangasius-file-svizh'], 'sum': 'Вʼєтнам; виробництво 06.04.2026; термін придатності до 06.04.2028; −18 °C.'},
+    {'id': 'pangasius-navico', 'title': 'Пангасіус філе і стейк с/м — Nam Viet (NAVICO), через Комбінат-Черкаси', 'group': 'ryba', 'cards': ['pangasius-file-svizh', 'pangasius-steik-svizh'], 'sum': 'Вʼєтнам; виробництво 06.04.2026; термін придатності до 06.04.2028; −18 °C.'},
     {'id': 'saira', 'title': 'Сайра с/м', 'group': 'ryba'},
     {'id': 'telapiia-file', 'title': 'Тиляпія філе с/м', 'group': 'ryba'},
     {'id': 'tunets-yeskolar-file', 'title': 'Тунець філе, есколар філе с/м', 'group': 'ryba'},
