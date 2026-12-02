@@ -12,6 +12,8 @@
 - Етикетки цеху (Zebra LP 2824 Plus, 57×41 мм) з QR на картку: дані в `src/etyketky.py`, зібрати `python3 src/gen_etyketky.py <папка>` (pillow, reportlab, segno; шрифт Carlito). Створює PDF, ZPL і PNG кожної етикетки; з `--site vyrobnytstvo/etyketky` ще й сторінку «Етикетки» в довіднику цеху (пошук і друк на Zebra).
 - QR-генератор: qrcode-generator (Kazuhiko Arase, MIT).
 
+- QR-наклейки 57×41 мм на зворотний бік цінників (свіжоморожена риба): `python3 src/gen_qr_naklejky.py <папка>` — PDF (друк з Edge), ZPL, PNG.
+
 ## Довідник для виробництва (цех)
 
 Адреса: https://fisheverydaybot-cmd.github.io/dovidnyk/vyrobnytstvo/
