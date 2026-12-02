@@ -95,5 +95,5 @@ $('none').hidden=n>0}
 var tm;$('q').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(filt,200)});
 $('tabs').addEventListener('click',function(ev){var b=ev.target.closest('.tab');if(!b)return;TAB=b.dataset.t;
 [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});try{localStorage.setItem('etk-tab',TAB)}catch(e){}filt()});
-try{var st=localStorage.getItem('etk-tab');if(st){var bb=document.querySelector('.tab[data-t="'+st+'"]');if(bb)bb.click()}}catch(e){}
+try{var st=(location.hash.match(/^#([a-z]+)$/)||[])[1]||localStorage.getItem('etk-tab');if(st){var bb=document.querySelector('.tab[data-t="'+st+'"]');if(bb){bb.click();if(location.hash)setTimeout(function(){$('tabs').scrollIntoView()},50)}}}catch(e){}
 </script></body></html>

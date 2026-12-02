@@ -79,7 +79,7 @@ select,input[type=url]{font:inherit;font-size:16px;padding:9px 10px;border:1px s
 .op1{align-self:flex-end;font-size:14px;color:var(--q);padding-bottom:10px}
 .sub{color:var(--q);margin:4px 0 8px}
 .warn{background:var(--warn);padding:10px 12px;border-radius:10px;font-size:14px}
-.qsel{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;max-height:340px;overflow:auto;font-size:15px}
+.qfish{background:#eef7fb;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;font-size:15px}.qfish .btn{display:block;margin-top:10px;text-align:center;text-decoration:none}.qsel{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;max-height:340px;overflow:auto;font-size:15px}
 .actions{margin:12px 0}
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sticker{border:1px dashed #9aa6ae;border-radius:8px;padding:10px;text-align:center;background:#fff;break-inside:avoid}
@@ -3332,7 +3332,7 @@ function viewForms() {
 function viewHelp() {
   var h = '<a class="back" href="#">← Усі розділи</a><h2>ℹ️ Як користуватися</h2>' + (DATA.intro ? DATA.intro.html : '');
   h += '<h3>Як додати довідник на телефон</h3><ol><li>Відкрийте посилання з групи магазину.</li><li>Android (Chrome): меню ⋮ → «Додати на головний екран».</li><li>iPhone (Safari): кнопка «Поділитися» → «На екран „Додому“».</li></ol>';
-  h += '<h3>QR-наклейки</h3><p>Для старшого продавця: <a href="#qr">аркуш QR-наклейок для друку</a> і плакат А4 з QR-кодом на головну сторінку довідника. Наклейте їх на морозильник, вітрину, біля рукомийника — працівник наводить камеру й одразу бачить відповідь.</p>';
+  h += '<h3>QR-наклейки</h3><p>Для старшого продавця: <a href="#qr">аркуш QR-наклейок для друку</a> і плакат А4 з QR-кодом на головну сторінку довідника. Наклейте їх на морозильник, вітрину, біля рукомийника — працівник наводить камеру й одразу бачить відповідь. Там же — <a href="vyrobnytstvo/etyketky/#qr">QR-наклейки на цінники свіжомороженої риби</a>.</p>';
   main.innerHTML = h;
 }
 
@@ -3344,6 +3344,8 @@ function viewQR() {
   var h = '<a class="back" href="#yak">← Як користуватися</a><h2>QR-наклейки</h2>' +
     '<label class="full">Адреса сайту довідника<input id="qr-base" type="url" placeholder="https://..." value="' + esc(base) + '"></label>' +
     '<div class="actions"><button class="btn ghost" id="qr-poster">🖨 Плакат А4: QR на головну сторінку</button></div>' +
+    '<div class="qfish"><b>🐟 Свіжоморожена риба: QR на цінник</b><br>Наклейки 57×41 мм для Zebra: назва, країна, район вилову, дата виробництва партії і QR на картку риби з документом про якість. ' +
+    '<a class="btn ghost" href="vyrobnytstvo/etyketky/#qr">Переглянути і друкувати наклейки</a></div>' +
     '<p class="sub">Позначте наклейки:</p><div class="qsel">' +
     '<label><input type="checkbox" value="home"' + (sel.indexOf('home') >= 0 ? ' checked' : '') + '> <b>Головна сторінка довідника (усі відповіді і бланки)</b></label>' +
     ALLQ.map(function (q) { return '<label><input type="checkbox" value="' + q.id + '"' + (sel.indexOf(q.id) >= 0 ? ' checked' : '') + '> ' + esc(q.title) + '</label>'; }).join('') +
