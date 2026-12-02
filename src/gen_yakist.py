@@ -55,6 +55,10 @@ VCSS = ("*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-sy
         ".top span{color:#fff;font-weight:600;font-size:15px;line-height:1.25}main{padding:10px 8px 40px;max-width:1100px;margin:0 auto}"
         "img{display:block;width:100%;height:auto;background:#fff;margin:0 0 10px;box-shadow:0 1px 4px #0002}"
         ".note{font-size:14px;color:#5b6873;text-align:center}")
+# відкрито з картки p/<id>/ (?p=<id>) — «Назад» повертає в картку
+BACKJS = ('<script>var c=new URLSearchParams(location.search).get("p");if(c&&/^[a-z0-9-]+$/.test(c))'
+          'document.querySelectorAll("a[href^=\'../../#\']").forEach(function(a){a.href="../../../p/"+c+"/";'
+          'if(a.textContent.indexOf("документів")>0)a.textContent="← Назад до картки"})</script>')
 for x in m.DOCS:
     vd = f'{out}/yakist/v/{x["id"]}'; os.makedirs(vd, exist_ok=True)
     pdf = f'{out}/yakist/d/{x["id"]}.pdf'
@@ -67,7 +71,8 @@ for x in m.DOCS:
 <meta name="robots" content="noindex,nofollow"><title>{e(x['title'])} · документ про якість</title><meta name="theme-color" content="#0b5d7a"><style>{VCSS}</style></head><body>
 <div class="top"><a href="{back}">← Назад</a><span>{e(x['title'])}</span></div><main>"""
         + ''.join(f'<img src="{os.path.basename(g)}" alt="Сторінка {i + 1}">' for i, g in enumerate(imgs))
-        + f'<p class="note">Щоб збільшити — розведіть двома пальцями або поверніть телефон горизонтально.</p><p class="note"><a href="{back}">← Назад до документів</a></p></main></body></html>')
+        + f'<p class="note">Щоб збільшити — розведіть двома пальцями або поверніть телефон горизонтально.</p><p class="note"><a href="{back}">← Назад до документів</a></p></main>'
+        + BACKJS + '</body></html>')
 open(f'{out}/yakist/index.html', 'w').write(page)
 # для плитки на головній і посилань з карток (src/build.py вставляє в app.js)
 open(f'{d}/yakist.json', 'w').write(json.dumps({'n': len(m.DOCS), 'cards': {c: x['id'] for x in m.DOCS for c in x.get('cards', [])}}, ensure_ascii=False))
