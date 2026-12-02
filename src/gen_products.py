@@ -150,23 +150,24 @@ LIST_CSS = """<style>.srch{width:100%;font:inherit;padding:12px 14px;border:1px 
 .chips a.on{background:#0b5d7a;color:#fff;border-color:#0b5d7a}
 .back{display:inline-block;margin:0 0 6px;color:#0b5d7a;font-weight:600;text-decoration:none}#none{display:none}</style>"""
 LIST_JS = r"""<script>(function(){
-var q=document.getElementById('q'),vs={fish:document.getElementById('v-fish'),proc:document.getElementById('v-proc')},none=document.getElementById('none'),cur='fish';
+var q=document.getElementById('q'),vs={fish:document.getElementById('v-fish'),proc:document.getElementById('v-proc')},none=document.getElementById('none'),cur='fish',only=null;
 try{if(localStorage.getItem('cards-view')==='proc')cur='proc'}catch(x){}
 function norm(s){return s.toLowerCase().replace(/[ʼ’'`]/g,"'").replace(/ё/g,'е')}
 function apply(){var t=norm(q.value.trim()),ws=t.split(/\s+/).filter(Boolean),any=0;
  for(var k in vs){vs[k].hidden=(k!==cur);document.querySelector('[data-v='+k+']').setAttribute('aria-pressed',k===cur)}
  vs[cur].querySelectorAll('section.g').forEach(function(g){var n=0;g.querySelectorAll('li').forEach(function(l){var key=norm(l.getAttribute('data-k'));
-  var ok=ws.every(function(w){var st=w.length>5?w.slice(0,w.length-2):w;return key.indexOf(st)>=0});l.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});
+  var ok=ws.every(function(w){var st=w.length>5?w.slice(0,w.length-2):w;return key.indexOf(st)>=0});l.hidden=!ok;if(ok)n++});if(only&&cur==='proc'&&g.id!=='g-'+only){g.hidden=true;return}g.hidden=!n;any+=n});
  none.style.display=any?'none':'block'}
-document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-v');try{localStorage.setItem('cards-view',cur)}catch(x){}apply()}});
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){only=null;if(/^#g=/.test(location.hash))history.replaceState(null,'',location.pathname);chipsOn();cur=b.getAttribute('data-v');try{localStorage.setItem('cards-view',cur)}catch(x){}apply()}});
 q.addEventListener('input',apply);var m=location.hash.match(/^#q=(.*)$/);if(m){q.value=decodeURIComponent(m[1])}apply();
-function grpGo(){var g=location.hash.match(/^#g=([a-z]+)$/);document.querySelectorAll('.chips a').forEach(function(a){a.classList.toggle('on',!!g&&a.getAttribute('href')==='#g='+g[1])});if(!g)return;
- cur='proc';q.value='';apply();var el=document.getElementById('g-'+g[1]);if(el)el.scrollIntoView()}
+function chipsOn(){document.querySelectorAll('.chips a').forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',only?h==='#g='+only:h==='#')})}
+function grpGo(){var g=location.hash.match(/^#g=([a-z]+)$/);only=g?g[1]:null;chipsOn();if(!g){apply();return}
+ cur='proc';q.value='';apply();window.scrollTo(0,0)}
 window.addEventListener('hashchange',grpGo);grpGo();
 })();</script>"""
 lst = (LIST_CSS + '<a class="back noprint" href="../">← Довідник НАССР</a><h1>Картки риби</h1>'
        f'<p class="note">Опис кожного нашого продукту — як за QR-кодом на етикетці. {len(P)} карток. Знайдіть за назвою риби або способом обробки.</p>'
-       '<div class="chips">' + ''.join(f'<a href="#g={k}">{e(PNAME[k])}</a>' for k in PROC_ORDER if k in by_proc) + '</div>'
+       '<div class="chips"><a href="#">Усі картки</a>' + ''.join(f'<a href="#g={k}">{e(PNAME[k])}</a>' for k in PROC_ORDER if k in by_proc) + '</div>'
        '<input id="q" class="srch" type="search" placeholder="Пошук: скумбрія, копчення, вʼялена…" autocomplete="off">'
        '<div class="tabs"><button type="button" data-v="fish">За рибою</button><button type="button" data-v="proc">За обробкою</button></div>'
        f'<div id="v-fish">{v_fish}</div><div id="v-proc" hidden>{v_proc}</div><p id="none">Нічого не знайдено. Спробуйте інше слово.</p>' + LIST_JS)
