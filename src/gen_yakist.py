@@ -19,18 +19,6 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#5b6873;ma
 .tip{background:#e8f2f5;border-radius:12px;padding:10px 14px;font-size:15px;margin:10px 0}#none{display:none}"""
 
 JS = r"""<script>(function(){
-var coarse=matchMedia('(pointer:coarse)').matches;
-function msg(b,t){var o=b.closest('.doc').querySelector('.ok');o.textContent=t;setTimeout(function(){o.textContent=''},4000)}
-async function share(b){var u=b.getAttribute('data-u'),n=b.getAttribute('data-n'),abs=new URL(u,location.href).href;
- try{var r=await fetch(u),bl=await r.blob(),f=new File([bl],n+'.pdf',{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return}}catch(x){if(x&&x.name==='AbortError')return}
- if(navigator.share){try{await navigator.share({title:n,url:abs})}catch(x){}return}
- try{await navigator.clipboard.writeText(abs);msg(b,'Посилання скопійовано — вставте його в Viber чи пошту.')}catch(x){window.open(u,'_blank')}}
-function prn(b){if(coarse){share(b);return}
- var f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0';f.src=b.getAttribute('data-u');
- f.onload=function(){setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(x){window.open(b.getAttribute('data-u'),'_blank')}},300)};document.body.appendChild(f)}
-document.querySelectorAll('[data-a=share]').forEach(function(b){b.onclick=function(){share(b)}});
-document.querySelectorAll('[data-a=print]').forEach(function(b){b.onclick=function(){prn(b)}});
 var q=document.getElementById('q'),none=document.getElementById('none');
 function norm(s){return s.toLowerCase().replace(/[ʼ’'`]/g,"'").replace(/ё/g,'е')}
 q.addEventListener('input',function(){var ws=norm(q.value.trim()).split(/\s+/).filter(Boolean),any=0;
@@ -39,25 +27,23 @@ q.addEventListener('input',function(){var ws=norm(q.value.trim()).split(/\s+/).f
 })();</script>"""
 
 def doc(x):
-    u = f'd/{x["id"]}.pdf'; n = 'Документ про якість — ' + x['title']
+    u = f'd/{x["id"]}.pdf'
     sz = os.path.getsize(f'{out}/yakist/{u}') // 1024
     return (f'<div class="doc" id="{x["id"]}" data-k="{e(x["title"] + " " + x.get("sum", ""))}"><b>{e(x["title"])}</b>'
             + (f'<div class="sum">{e(x["sum"])}</div>' if x.get('sum') else '')
-            + f'<div class="acts"><a class="main" href="{u}" target="_blank" rel="noopener">Показати</a>'
-              f'<button type="button" data-a="share" data-u="{u}" data-n="{e(n)}">Поділитися</button>'
-              f'<button type="button" data-a="print" data-u="{u}" data-n="{e(n)}">Друкувати</button></div>'
-              f'<div class="ok"></div></div>')
+            + f'<div class="acts"><a class="main" href="{u}" target="_blank" rel="noopener">Показати документ</a>'
+              f'</div></div>')
 
 body = ('<a class="back" href="../">← Довідник НАССР</a><h1>Документи про якість</h1>'
         f'<p class="note">Декларації виробника і сертифікати від постачальників: країна, дата виробництва, термін придатності, температура зберігання. Оновлено {e(m.UPDATED)}, оновлюємо раз на 2 тижні.</p>'
-        '<div class="tip"><b>Покупець питає, звідки риба і якої вона якості?</b> Знайдіть товар і натисніть <b>Показати</b> — документ відкриється на весь екран. '
-        '<b>Поділитися</b> — надіслати файл покупцю у Viber, Telegram чи поштою. <b>Друкувати</b> — на телефоні відкриється меню «Поділитися», там виберіть «Друк».</div>'
+        '<div class="tip"><b>Покупець питає, звідки риба і якої вона якості?</b> Знайдіть товар і натисніть <b>Показати документ</b> — документ відкриється на весь екран. '
+        'Файл покупцю не надсилаємо і не друкуємо: якщо потрібен паперовий документ, покупець звертається в офіс, там його нададуть.</div>'
         '<input id="q" class="srch" type="search" placeholder="Пошук: камбала, лосось, ікра…" autocomplete="off">'
         + ''.join(f'<section class="g"><h2>{e(t)} <span class="cnt">{sum(1 for x in m.DOCS if x["group"] == g)}</span></h2>'
                   + ''.join(doc(x) for x in m.DOCS if x['group'] == g) + '</section>' for g, t in m.GROUPS)
         + '<p id="none">Нічого не знайдено. Спробуйте інше слово або спитайте керівника.</p>' + JS)
 page = f"""<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Документи про якість · Риба Щодня</title><meta name="theme-color" content="#0b5d7a"><style>{CSS}</style></head><body>
+<title>Документи про якість · Риба Щодня</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b5d7a"><style>{CSS}</style></head><body>
 <header><a href="../">🐟 Довідник НАССР</a><small>Риба Щодня · документи про якість</small></header><main>{body}</main></body></html>"""
 os.makedirs(f'{out}/yakist', exist_ok=True)
 open(f'{out}/yakist/index.html', 'w').write(page)
