@@ -247,7 +247,7 @@ function viewForms() {
 function viewHelp() {
   var h = '<a class="back" href="#">← Усі розділи</a><h2>ℹ️ Як користуватися</h2>' + (DATA.intro ? DATA.intro.html : '');
   h += '<h3>Як додати довідник на телефон</h3><ol><li>Відкрийте посилання з групи магазину.</li><li>Android (Chrome): меню ⋮ → «Додати на головний екран».</li><li>iPhone (Safari): кнопка «Поділитися» → «На екран „Додому“».</li></ol>';
-  h += '<h3>QR-наклейки</h3><p>Для старшого продавця: <a href="#qr">аркуш QR-наклейок для друку</a> і плакат А4 з QR-кодом на головну сторінку довідника. Наклейте їх на морозильник, вітрину, біля рукомийника — працівник наводить камеру й одразу бачить відповідь.</p>';
+  h += '<h3>QR-наклейки</h3><p>Для старшого продавця: <a href="#qr">аркуш QR-наклейок для друку</a> і плакат А4 з QR-кодом на головну сторінку довідника. Наклейте їх на морозильник, вітрину, біля рукомийника — працівник наводить камеру й одразу бачить відповідь. Там же — <a href="vyrobnytstvo/etyketky/#qr">QR-наклейки на цінники свіжомороженої риби</a>.</p>';
   main.innerHTML = h;
 }
 
@@ -259,6 +259,8 @@ function viewQR() {
   var h = '<a class="back" href="#yak">← Як користуватися</a><h2>QR-наклейки</h2>' +
     '<label class="full">Адреса сайту довідника<input id="qr-base" type="url" placeholder="https://..." value="' + esc(base) + '"></label>' +
     '<div class="actions"><button class="btn ghost" id="qr-poster">🖨 Плакат А4: QR на головну сторінку</button></div>' +
+    '<div class="qfish"><b>🐟 Свіжоморожена риба: QR на цінник</b><br>Наклейки 57×41 мм для Zebra: назва, країна, район вилову, дата виробництва партії і QR на картку риби з документом про якість. ' +
+    '<a class="btn ghost" href="vyrobnytstvo/etyketky/#qr">Переглянути і друкувати наклейки</a></div>' +
     '<p class="sub">Позначте наклейки:</p><div class="qsel">' +
     '<label><input type="checkbox" value="home"' + (sel.indexOf('home') >= 0 ? ' checked' : '') + '> <b>Головна сторінка довідника (усі відповіді і бланки)</b></label>' +
     ALLQ.map(function (q) { return '<label><input type="checkbox" value="' + q.id + '"' + (sel.indexOf(q.id) >= 0 ? ' checked' : '') + '> ' + esc(q.title) + '</label>'; }).join('') +
