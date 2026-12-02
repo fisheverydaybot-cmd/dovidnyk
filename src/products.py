@@ -1129,3 +1129,36 @@ _BATCH = {
 for _p_ in PRODUCTS:
     if _p_['id'] in _BATCH:
         _p_['batch'] = _BATCH[_p_['id']]
+
+# Район вилову для наклейки на цінник і картки (оновлювати разом з _BATCH)
+_AQ = 'аквакультура (ферма)'
+_AREA = {
+    'brotola-svizh': 'Сх.-Центральна Атлантика (FAO 34)',
+    'nototeniia-svizh': 'Півд.-Західна Атлантика (FAO 41)',
+    'barabulka-svizh': 'Сх.-Центральна Атлантика (FAO 34)',
+    'king-klip-svizh': 'Півд.-Західна Пацифіка (FAO 81)',
+    'kyzhuch-svizh': _AQ,
+    'kambala-bg-svizh': 'Півн.-Сх. Атлантика (FAO 27); Пацифіка (FAO 67)',
+    'bychok-svizh': 'Балтійське море (FAO 27)',
+    'chekhon-svizh': 'Балтійське море (FAO 27)',
+    'moiva-svizh': 'Півн.-Східна Атлантика (FAO 27)',
+    'oseledets-file-svizh': 'Півн.-Східна Атлантика (FAO 27)',
+    'oseledets-matie-svizh': 'Півн.-Східна Атлантика (FAO 27)',
+    'pangasius-file-svizh': _AQ,
+    'saira-svizh': 'Півн.-Західна Пацифіка (FAO 61)',
+    'tyliapiia-file-svizh': _AQ,
+    'yeskolar-file-svizh': 'Сх. Індійський океан (FAO 57)',
+    'marlin-svizh': 'Сх. Індійський океан (FAO 57)',
+    'khek-svizh': 'Півд.-Західна Атлантика (FAO 41)',
+    'losos-shmatky-svizh': _AQ,
+    'losos-farsh-svizh': _AQ,
+    'kalmar-tuby-svizh': 'Півд.-Східна Пацифіка (FAO 87)',
+    'krevetka-svizh': _AQ,
+    'ikra-kety-svizh': 'Півн.-Східна Пацифіка (FAO 67)',
+    'ikra-moivy-svizh': 'Півн.-Східна Атлантика (FAO 27)',
+    'vakame-svizh': _AQ,
+    'dorado-okhol': _AQ, 'lavrak-okhol': _AQ, 'losos-okhol': _AQ, 'forel-okhol': _AQ, 'som-klariievyi-okhol': _AQ,
+}
+for _p_ in PRODUCTS:
+    if _p_['id'] in _AREA:
+        _p_['area'] = _AREA[_p_['id']]
