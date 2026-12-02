@@ -44,6 +44,8 @@ for p in P:
     p.setdefault('fish', fi['name']); p.setdefault('latin', fi['latin'])
 
 def nutr_table(p):
+    if p['nutr'] is None:
+        return '<div>Дивіться на етикетці виробника.</div>'
     b, f, c, kcal = p['nutr']
     num = lambda x: str(x).replace('.', ',')
     t = (f'<table><tr><td>Енергетична цінність</td><td>{kcal} ккал / {round(kcal * 4.184)} кДж</td></tr>'
@@ -91,11 +93,14 @@ for p in P:
     body = (f'<h1>{e(p["name"])}</h1><p class="lat">{e(fi["name"])} · {e(fi["latin"])}</p>'
             + prod_photo(p['id']) + '<h2>Про продукт</h2><div class="card">' +
             row('Що це', f'<div>{e(p["category"])}</div>') +
+            (row('Звідки', f'<div>{e(p["origin"])}</div>') if p.get('origin') else '') +
+            (row('Поточна партія (за документом постачальника)', '<table>' + ''.join(f'<tr><td>{k}</td><td>{e(v)}</td></tr>' for k, v in zip(
+                ('Виробник', 'Країна', 'Дата виробництва', 'Термін придатності'), p['batch'])) + '</table>') if p.get('batch') else '') +
             row('Як виготовлено', f'<div>{e(p["method"])}</div>') +
             (row('Гаряче чи холодне копчення?', SMOKE[p['smoke']]) if p.get('smoke') else '') +
             row('Склад', f'<div>{e(p["composition"])}</div>') +
             row('Харчова цінність', nutr_table(p)) +
-            row('Алергени', '<div class="alg">Містить <b>' + fi.get('allergen', 'рибу') + '</b>' + (' і <b>гірчицю</b>' if 'гірчиц' in p['composition'].lower() else '') + '.</div>') +
+            row('Алергени', f'<div class="alg">{p["alg"]}</div>' if p.get('alg') else '<div class="alg">Містить <b>' + fi.get('allergen', 'рибу') + '</b>' + (' і <b>гірчицю</b>' if 'гірчиц' in p['composition'].lower() else '') + '.</div>') +
             row('Як подавати', f'<div>{e(p["serve"])}</div>') +
             f'</div><h2>{e(fi.get("about", "Про рибу"))}</h2><div class="card">' +
             row(fi.get('kind', 'Риба'), f'<div>{e(fi["name"])} <i>({e(fi["latin"])})</i></div>') +
@@ -114,12 +119,13 @@ for p in P:
 PROC = [('hk', 'Гарячого копчення', ['гарячого копч']), ('khk', 'Холодного копчення', ['холодного копч']),
         ('vyal', 'Вʼялена', ["в'ял", 'вял']), ('sol', 'Солона', ['сильносол', 'прян', 'солон', 'солоні', 'посол', 'солен']),
         ('mar', 'Маринована, в олії, у заливці', ['маринов', 'маринад', 'в олії', 'заливц', 'соус']),
-        ('svizh', 'Свіжоморожена риба', []),
+        ('svizh', 'Свіжоморожена риба і морепродукти', []), ('okhol', 'Охолоджена риба', []),
         ('sylno', 'Сильносолені напівфабрикати морожені', []), ('moroz', 'Напівфабрикати морожені', ['заморож', 'морожен']), ('inshe', 'Рулети, шинка, інше', [])]
-PROC_ORDER = ['hk', 'khk', 'vyal', 'sol', 'mar', 'svizh', 'sylno', 'moroz', 'inshe']
+PROC_ORDER = ['hk', 'khk', 'vyal', 'sol', 'mar', 'svizh', 'okhol', 'sylno', 'moroz', 'inshe']
 def proc(p):
     n = (p['name'] + ' ' + p['category']).lower().replace('ʼ', "'").replace('’', "'")
-    if 'свіжоморож' in n: return 'svizh'  # свіжоморожена риба від постачальника (не напівфабрикат цеху)
+    if p['id'].endswith('-svizh'): return 'svizh'  # свіжоморожена продукція постачальників (не напівфабрикат цеху)
+    if p['id'].endswith('-okhol'): return 'okhol'  # охолоджена риба постачальників
     if 'сильносол' in n or 'сильного посолу' in n: return 'sylno'  # сильносолені напівфабрикати морожені
     for k, _, words in PROC:
         if any(w in n for w in words): return k
