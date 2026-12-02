@@ -360,7 +360,7 @@ input{width:100%;font:inherit;padding:11px 13px;border:1px solid #a8d8b9;border-
 CATS = [('sol', 'Солона'), ('pryan', 'Пряного і спецпосолу'), ('mar', 'Мариновані, в олії, в соусі'),
         ('hk', 'Гарячого копчення'), ('khk', 'Холодного копчення'), ('vyal', 'Вʼялена'), ('rulet', 'Рулети, ковбаси, шинки'),
         ('fas', 'Фасовка'), ('sylno', 'Сильносолена морожена (напівфабрикат)'), ('mm', 'Морська морожена (напівфабрикат)'),
-        ('mr', 'Річкова морожена (напівфабрикат)'), ('moroz', 'Морожена'), ('inshi', 'Інші виробники')]
+        ('mr', 'Річкова морожена (напівфабрикат)'), ('moroz', 'Морожена'), ('qr', 'Свіжоморожена: QR на цінник'), ('inshi', 'Інші виробники')]
 
 
 def cat(l):
@@ -401,6 +401,20 @@ def site(sitedir, labels):
                      f'<a href="#" data-act="print">🖨 Друкувати на Zebra</a>'
                      f'<a class="z" href="#" data-act="zpl">ZPL з датою</a>'
                      f'<a class="z" href="pdf/{slug}.pdf" target="_blank">PDF без дати</a></div></div>'))
+    # QR-наклейки 57×41 на зворотний бік цінників свіжомороженої риби (src/gen_qr_naklejky.py): без дати і партії
+    qspec = importlib.util.spec_from_file_location('qrn', os.path.join(d, 'gen_qr_naklejky.py'))
+    Q = importlib.util.module_from_spec(qspec); qspec.loader.exec_module(Q)
+    for p in Q.ITEMS:
+        slug = f'qr-{p["id"]}'
+        im = Q.render(p); im.save(os.path.join(sitedir, 'png', slug + '.png'))
+        Q.render(p, 3).save(os.path.join(sitedir, 'png-hd', slug + '.png'))
+        open(os.path.join(sitedir, 'zpl', slug + '.zpl'), 'w', encoding='ascii').write(Q.zpl(im))
+        Q.pdf(p, os.path.join(sitedir, 'pdf', slug + '.pdf'))
+        items.append(('qr', f'<div class="it" data-c="qr" data-q="{e(search_q(p["name"] + " qr цінник наклейка свіжоморожена"))}" data-s="{slug}" data-w="{Q.W}" data-h="{Q.H}" data-f=\'{{}}\'>'
+                     f'<img src="png/{slug}.png" alt="" loading="lazy"><div><b>QR на цінник: {e(p["name"])}</b>'
+                     f'<small>Наклейка на зворотний бік цінника в магазині. QR веде на картку риби для покупця. Дата не друкується.</small><br>'
+                     f'<a href="#" data-act="print">🖨 Друкувати на Zebra</a>'
+                     f'<a class="z" href="pdf/{slug}.pdf" target="_blank">PDF</a></div></div>'))
     groups, tabs = [], ['<button class="tab on" data-t="">Усі <span>' + str(len(items)) + '</span></button>']
     for k, name in CATS:
         g = [h for c, h in items if c == k]
