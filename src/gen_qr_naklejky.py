@@ -57,14 +57,19 @@ def zpl(im):
     hx = data.hex().upper(); rows = '\n'.join(hx[i:i + bpr * 2] for i in range(0, len(hx), bpr * 2))
     return f'^XA\n^PW{W}\n^LL{H}\n^LH0,0\n^FO0,0^GFA,{len(data)},{len(data)},{bpr},\n{rows}\n^FS\n^PQ1\n^XZ\n'
 
-out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'naklejky'); os.makedirs(out, exist_ok=True)
-pw, ph = 57.3 * mm, 41 * mm
-allc = canvas.Canvas(f'{out}/vsi.pdf', pagesize=(pw, ph))
-for p in ITEMS:
-    render(p).save(f'{out}/{p["id"]}.png')
-    open(f'{out}/{p["id"]}.zpl', 'w').write(zpl(render(p)))
-    big = render(p, K); fn = f'{out}/.{p["id"]}-hd.png'; big.save(fn)
-    c = canvas.Canvas(f'{out}/{p["id"]}.pdf', pagesize=(pw, ph)); c.drawImage(fn, 0, 0, pw, ph); c.save()
-    allc.drawImage(fn, 0, 0, pw, ph); allc.showPage(); os.remove(fn)
-allc.save()
-print('naklejky', len(ITEMS), [p['id'] for p in ITEMS])
+def pdf(p, fn):
+    pw, ph = 57.3 * mm, 41 * mm; tmp = fn + '.hd.png'; render(p, K).save(tmp)
+    c = canvas.Canvas(fn, pagesize=(pw, ph)); c.drawImage(tmp, 0, 0, pw, ph); c.save(); os.remove(tmp)
+
+if __name__ == '__main__':
+    out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'naklejky'); os.makedirs(out, exist_ok=True)
+    pw, ph = 57.3 * mm, 41 * mm
+    allc = canvas.Canvas(f'{out}/vsi.pdf', pagesize=(pw, ph))
+    for p in ITEMS:
+        render(p).save(f'{out}/{p["id"]}.png')
+        open(f'{out}/{p["id"]}.zpl', 'w').write(zpl(render(p)))
+        big = render(p, K); fn = f'{out}/.{p["id"]}-hd.png'; big.save(fn)
+        c = canvas.Canvas(f'{out}/{p["id"]}.pdf', pagesize=(pw, ph)); c.drawImage(fn, 0, 0, pw, ph); c.save()
+        allc.drawImage(fn, 0, 0, pw, ph); allc.showPage(); os.remove(fn)
+    allc.save()
+    print('naklejky', len(ITEMS), [p['id'] for p in ITEMS])
