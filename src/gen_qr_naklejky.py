@@ -1,5 +1,5 @@
 # python3 src/gen_qr_naklejky.py <outDir> — QR-наклейки 57×41 мм (Zebra) на зворотний бік цінників:
-# назва + QR на картку p/<id>/. Зараз — свіжоморожена риба (група «Свіжоморожена риба» в картках).
+# назва + QR на картку p/<id>/: свіжоморожена і охолоджена продукція постачальників (id на -svizh / -okhol).
 # Створює <outDir>/<id>.pdf (друк з Edge: 57×41, Portrait, 0°), <outDir>/<id>.zpl, <outDir>/<id>.png і <outDir>/vsi.pdf (усі підряд).
 import os, sys, importlib.util
 import segno
@@ -13,7 +13,7 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 BASE = 'https://fisheverydaybot-cmd.github.io/dovidnyk/p/'
 W, H, K = 458, 328, 4          # точки Zebra 203 dpi (57,3×41 мм); K — збільшення для PDF
 F = {b: f'/usr/share/fonts/truetype/crosextra/Carlito-{"Bold" if b else "Regular"}.ttf' for b in (0, 1)}
-ITEMS = [p for p in m.PRODUCTS if 'свіжоморож' in (p['name'] + p['category']).lower()]
+ITEMS = [p for p in m.PRODUCTS if p['id'].endswith(('-svizh', '-okhol'))]  # свіжоморожена і охолоджена продукція постачальників
 
 def wrap(dr, text, f, width):
     lines, cur = [], ''
