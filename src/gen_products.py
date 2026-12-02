@@ -19,7 +19,7 @@ h1{font-size:26px;line-height:1.25;margin:4px 0 2px}h2{font-size:15px;text-trans
 .row{padding:12px 0;border-bottom:1px solid #edf1f3}.row:last-child{border-bottom:0}
 .k{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#0b5d7a;font-weight:700;margin-bottom:2px}
 table{border-collapse:collapse;width:100%}td{padding:6px 0;border-bottom:1px solid #edf1f3}td:last-child{text-align:right;font-weight:600}
-.note{font-size:13px;color:#5b6873}.ph{margin:12px 0}.ph img{width:100%;height:auto;border-radius:14px;display:block;background:#dde5e9}.ph figcaption{font-size:13px;color:#5b6873;margin-top:4px}.pp{margin:4px 0 10px;text-align:center}.pp img{max-width:100%;width:320px;height:auto;border-radius:12px;display:inline-block;background:#dde5e9}.pp figcaption{font-size:13px;color:#5b6873;margin-top:4px}.docbtn{display:block;margin:10px 0 2px;padding:11px 14px;background:#0b5d7a;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;text-align:center}.alg{background:#fff4dc;border-radius:10px;padding:10px 12px}
+.note{font-size:13px;color:#5b6873}.ph{margin:12px 0}.ph img{width:100%;height:auto;border-radius:14px;display:block;background:#dde5e9}.ph figcaption{font-size:13px;color:#5b6873;margin-top:4px}.pp{margin:4px 0 10px;text-align:center}.pp img{max-width:100%;width:320px;height:auto;border-radius:12px;display:inline-block;background:#dde5e9}.pp figcaption{font-size:13px;color:#5b6873;margin-top:4px}.bt{margin:12px 0 2px;font-weight:700;color:#0b5d7a}.docbtn{display:block;margin:10px 0 2px;padding:11px 14px;background:#0b5d7a;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;text-align:center}.alg{background:#fff4dc;border-radius:10px;padding:10px 12px}
 ul.list{list-style:none;padding:0}ul.list a{display:block;background:#fff;border:1px solid #d7dee3;border-radius:12px;padding:13px 14px;margin-bottom:8px;color:#1d2730;text-decoration:none;font-weight:600}
 ul.list small{display:block;font-weight:400;color:#5b6873}
 .sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}.lbl{border:1px dashed #999;border-radius:6px;padding:3mm;text-align:center;break-inside:avoid;background:#fff}
@@ -94,9 +94,12 @@ for p in P:
             + prod_photo(p['id']) + '<h2>Про продукт</h2><div class="card">' +
             row('Що це', f'<div>{e(p["category"])}</div>') +
             (row('Звідки', f'<div>{e(p["origin"])}</div>') if p.get('origin') else '') +
-            (row('Поточна партія (за документом постачальника)', '<table>' + ''.join(f'<tr><td>{k}</td><td>{e(v)}</td></tr>' for k, v in zip(
-                ('Виробник', 'Країна', 'Дата виробництва', 'Термін придатності', 'Район вилову'), p['batch'] + ((p['area'],) if p.get('area') else ()))) + '</table>'
-                + ''.join(f'<a class="docbtn" href="../../yakist/v/{x}/?p={p["id"]}">📄 Документ про якість{f" {i + 1}" if len(p["docs"]) > 1 else ""}</a>' for i, x in enumerate(p.get('docs', [])))) if p.get('batch') else '') +
+            (row('Поточна партія (за документом постачальника)' if len(p['batches']) == 1 else 'Партії від різних постачальників (за документами)', ''.join(
+                (f'<p class="bt">Постачальник {n + 1}</p>' if len(p['batches']) > 1 else '') + '<table>' + ''.join(f'<tr><td>{k}</td><td>{e(v)}</td></tr>' for k, v in zip(
+                ('Виробник', 'Країна', 'Дата виробництва', 'Термін придатності'), bt[:4])) + '</table>'
+                + ''.join(f'<a class="docbtn" href="../../yakist/v/{x}/?p={p["id"]}">📄 Документ про якість{f" {i + 1}" if len(bt[4]) > 1 else ""}</a>' for i, x in enumerate(bt[4]))
+                for n, bt in enumerate(p['batches']))
+                + (f'<table><tr><td>Район вилову</td><td>{e(p["area"])}</td></tr></table>' if p.get('area') else '')) if p.get('batches') else '') +
             row('Як виготовлено', f'<div>{e(p["method"])}</div>') +
             (row('Гаряче чи холодне копчення?', SMOKE[p['smoke']]) if p.get('smoke') else '') +
             row('Склад', f'<div>{e(p["composition"])}</div>') +
