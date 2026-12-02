@@ -27,11 +27,10 @@ q.addEventListener('input',function(){var ws=norm(q.value.trim()).split(/\s+/).f
 })();</script>"""
 
 def doc(x):
-    u = f'd/{x["id"]}.pdf'
-    sz = os.path.getsize(f'{out}/yakist/{u}') // 1024
+    u = f'v/{x["id"]}/'
     return (f'<div class="doc" id="{x["id"]}" data-k="{e(x["title"] + " " + x.get("sum", ""))}"><b>{e(x["title"])}</b>'
             + (f'<div class="sum">{e(x["sum"])}</div>' if x.get('sum') else '')
-            + f'<div class="acts"><a class="main" href="{u}" target="_blank" rel="noopener">Показати документ</a>'
+            + f'<div class="acts"><a class="main" href="{u}">Показати документ</a>'
               f'</div></div>')
 
 body = ('<a class="back" href="../">← Довідник НАССР</a><h1>Документи про якість</h1>'
@@ -46,6 +45,29 @@ page = f"""<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name
 <title>Документи про якість · Риба Щодня</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b5d7a"><style>{CSS}</style></head><body>
 <header><a href="../">🐟 Довідник НАССР</a><small>Риба Щодня · документи про якість</small></header><main>{body}</main></body></html>"""
 os.makedirs(f'{out}/yakist', exist_ok=True)
+
+# перегляд документа всередині довідника (з PWA на телефоні PDF відкривається без кнопки «Назад»):
+# yakist/v/<id>/ — сторінки картинками (з yakist/d/<id>.pdf через pdftoppm), зверху «← Назад до документів»
+import subprocess, glob
+VCSS = ("*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#e9eef1;color:#1d2730}"
+        ".top{position:sticky;top:0;z-index:2;background:#0b5d7a;padding:10px 12px;display:flex;gap:10px;align-items:center}"
+        ".top a{background:#fff;color:#0b5d7a;font-weight:700;text-decoration:none;border-radius:10px;padding:9px 14px;white-space:nowrap}"
+        ".top span{color:#fff;font-weight:600;font-size:15px;line-height:1.25}main{padding:10px 8px 40px;max-width:1100px;margin:0 auto}"
+        "img{display:block;width:100%;height:auto;background:#fff;margin:0 0 10px;box-shadow:0 1px 4px #0002}"
+        ".note{font-size:14px;color:#5b6873;text-align:center}")
+for x in m.DOCS:
+    vd = f'{out}/yakist/v/{x["id"]}'; os.makedirs(vd, exist_ok=True)
+    pdf = f'{out}/yakist/d/{x["id"]}.pdf'
+    if not glob.glob(f'{vd}/*.jpg') or os.path.getmtime(pdf) > min(os.path.getmtime(g) for g in glob.glob(f'{vd}/*.jpg')):
+        for g in glob.glob(f'{vd}/*.jpg'): os.remove(g)
+        subprocess.run(['pdftoppm', '-r', '110', '-jpeg', '-jpegopt', 'quality=60', pdf, f'{vd}/s'], check=True)
+    imgs = sorted(glob.glob(f'{vd}/*.jpg'))
+    back = f'../../#{x["id"]}'
+    open(f'{vd}/index.html', 'w').write(f"""<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>{e(x['title'])} · документ про якість</title><meta name="theme-color" content="#0b5d7a"><style>{VCSS}</style></head><body>
+<div class="top"><a href="{back}">← Назад</a><span>{e(x['title'])}</span></div><main>"""
+        + ''.join(f'<img src="{os.path.basename(g)}" alt="Сторінка {i + 1}">' for i, g in enumerate(imgs))
+        + f'<p class="note">Щоб збільшити — розведіть двома пальцями або поверніть телефон горизонтально.</p><p class="note"><a href="{back}">← Назад до документів</a></p></main></body></html>')
 open(f'{out}/yakist/index.html', 'w').write(page)
 # для плитки на головній і посилань з карток (src/build.py вставляє в app.js)
 open(f'{d}/yakist.json', 'w').write(json.dumps({'n': len(m.DOCS), 'cards': {c: x['id'] for x in m.DOCS for c in x.get('cards', [])}}, ensure_ascii=False))
