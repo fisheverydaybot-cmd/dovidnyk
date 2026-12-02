@@ -95,7 +95,7 @@ for p in P:
             row('Що це', f'<div>{e(p["category"])}</div>') +
             (row('Звідки', f'<div>{e(p["origin"])}</div>') if p.get('origin') else '') +
             (row('Поточна партія (за документом постачальника)', '<table>' + ''.join(f'<tr><td>{k}</td><td>{e(v)}</td></tr>' for k, v in zip(
-                ('Виробник', 'Країна', 'Дата виробництва', 'Термін придатності'), p['batch'])) + '</table>') if p.get('batch') else '') +
+                ('Виробник', 'Країна', 'Дата виробництва', 'Термін придатності', 'Район вилову'), p['batch'] + ((p['area'],) if p.get('area') else ()))) + '</table>') if p.get('batch') else '') +
             row('Як виготовлено', f'<div>{e(p["method"])}</div>') +
             (row('Гаряче чи холодне копчення?', SMOKE[p['smoke']]) if p.get('smoke') else '') +
             row('Склад', f'<div>{e(p["composition"])}</div>') +
