@@ -1,0 +1,38 @@
+# Документи про якість від постачальників (декларації виробника, сертифікати) — сторінка yakist/ довідника магазинів.
+# Оновлення раз на 2 тижні: нові PDF кладемо в yakist/d/<id>.pdf (повернуті і стиснуті), правимо DOCS, запускаємо python3 src/gen_yakist.py .
+# group: ryba | more | ikra | inshe. cards: id карток p/, до яких документ стосується. sum: коротко з документа (необовʼязково).
+UPDATED = '02.12.2026'
+DOCS = [
+    {'id': 'brotola-nototeniia-barabulka-king-klip', 'title': 'Бротола тушка с/м, нототенія тушка с/м, барабулька ціла с/м, кінг кліп тушка с/м, кижуч', 'group': 'ryba',
+     'cards': ['brotola-svizh'], 'sum': 'Бротола (Brotula barbata): країна походження Сенегал; виробництво 15.03–07.04.2026; термін придатності 24 місяці.'},
+    {'id': 'kambala-bg', 'title': 'Камбала с/м без голови', 'group': 'ryba',  # інший постачальник, не картка kambala-svizh (з головою)
+     'sum': 'Камбала американська (Hippoglossoides platessoides), б/г: Естонія, Литва; район вилову FAO 27 (Північно-Східна Атлантика); виробництво 10.11.2025, 11.12.2025, 08.09.2026; термін придатності 24 місяці; зберігання −18 °C.'},
+    {'id': 'bychok-14', 'title': 'Бичок цілий с/м, 14 см', 'group': 'ryba'},
+    {'id': 'bychok-18', 'title': 'Бичок цілий с/м, 18 см', 'group': 'ryba'},
+    {'id': 'kyzhuch', 'title': 'Кижуч', 'group': 'ryba'},
+    {'id': 'moiva-oseledets-file', 'title': 'Мойва ціла, оселедець філе', 'group': 'ryba'},
+    {'id': 'oseledets-file', 'title': 'Оселедець філе', 'group': 'ryba'},
+    {'id': 'oseledets-matie', 'title': 'Оселедець Матьє', 'group': 'ryba'},
+    {'id': 'pangasius-file', 'title': 'Пангасіус філе с/м', 'group': 'ryba'},
+    {'id': 'saira', 'title': 'Сайра с/м', 'group': 'ryba'},
+    {'id': 'telapiia-file', 'title': 'Тиляпія філе с/м', 'group': 'ryba'},
+    {'id': 'tunets-yeskolar-file', 'title': 'Тунець філе, есколар філе с/м', 'group': 'ryba'},
+    {'id': 'khek', 'title': 'Хек (мерлуза) патраний б/г, 100–200 г', 'group': 'ryba'},
+    {'id': 'chekhon', 'title': 'Чехонь с/м непатрана', 'group': 'ryba'},
+    {'id': 'losos-shmatky-stripsy-khrebty', 'title': 'Лосось: шматки без шкіри, стріпси, хребти', 'group': 'ryba'},
+    {'id': 'losos-farsh', 'title': 'Лосось: підшкірне мʼясо (фарш)', 'group': 'ryba'},
+    {'id': 'dorada-okhol', 'title': 'Дорада охолоджена', 'group': 'ryba'},
+    {'id': 'lavrak-okhol', 'title': 'Лаврак (сибас) охолоджений', 'group': 'ryba'},
+    {'id': 'losos-okhol', 'title': 'Лосось охолоджений патраний з головою', 'group': 'ryba'},
+    {'id': 'forel-okhol', 'title': 'Форель охолоджена патрана з головою', 'group': 'ryba'},
+    {'id': 'som-klariievyi-okhol', 'title': 'Сом кларієвий охолоджений патраний з головою', 'group': 'ryba'},
+    {'id': 'kalmar-tuby', 'title': 'Кальмар туби с/м', 'group': 'more'},
+    {'id': 'krevetka', 'title': 'Креветка сира ціла с/м', 'group': 'more'},
+    {'id': 'morskyi-kokteil', 'title': 'Морський коктейль', 'group': 'more'},
+    {'id': 'ikra-kety', 'title': 'Ікра кети', 'group': 'ikra'},
+    {'id': 'ikra-moivy', 'title': 'Ікра мойви с/м', 'group': 'ikra'},
+    {'id': 'ikra-foreli-norven', 'title': 'Ікра форелі Norven', 'group': 'ikra'},
+    {'id': 'burhery-palychky', 'title': 'Бургери, палички рибні с/м', 'group': 'inshe'},
+    {'id': 'vakame', 'title': 'Салат з маринованих водоростей вакаме, морожений', 'group': 'inshe'},
+]
+GROUPS = [('ryba', 'Риба: свіжоморожена і охолоджена'), ('more', 'Морепродукти'), ('ikra', 'Ікра'), ('inshe', 'Інше')]

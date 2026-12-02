@@ -201,6 +201,7 @@ function viewHome() {
   '<a class="tile alt" href="#blanky"><span class="ico">🖨</span><span>Бланки для друку</span><small>' + FORMS.length + ' бланків</small></a>' +
   (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/"><span class="ico">🐟</span><span>Картки риби</span><small>' + CARDS.length + ' описів продукції</small></a>' : '') +
   (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/#g=svizh"><span class="ico">❄️</span><span>Свіжоморожена риба</span><small>' + CARDS.filter(function (c) { return c.c === 'Свіжоморожена риба'; }).length + ' карток</small></a>' : '') +
+  (typeof YAKIST !== 'undefined' ? '<a class="tile alt" href="yakist/"><span class="ico">📄</span><span>Документи про якість</span><small>' + YAKIST.n + ' документів постачальників</small></a>' : '') +
   '<a class="tile alt" href="#yak"><span class="ico">ℹ️</span><span>Як користуватися</span><small>і QR-наклейки</small></a></div>';
   main.innerHTML = h;
 }
