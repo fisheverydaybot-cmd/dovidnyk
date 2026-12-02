@@ -1134,6 +1134,25 @@ for _p_ in PRODUCTS:
     if _p_['id'] in _BATCH:
         _p_['batch'] = _BATCH[_p_['id']]
 
+# Скан документа про якість (yakist/v/<id>/) для картки — кнопка в блоці «Поточна партія»
+_DOC = {
+    'brotola-svizh': ['brotola-nototeniia-barabulka-king-klip'], 'nototeniia-svizh': ['brotola-nototeniia-barabulka-king-klip'],
+    'barabulka-svizh': ['brotola-nototeniia-barabulka-king-klip'], 'king-klip-svizh': ['brotola-nototeniia-barabulka-king-klip'],
+    'kyzhuch-svizh': ['kyzhuch'], 'kambala-bg-svizh': ['kambala-bg'], 'bychok-svizh': ['bychok-14', 'bychok-18'],
+    'chekhon-svizh': ['chekhon'], 'moiva-svizh': ['moiva-oseledets-file'], 'oseledets-file-svizh': ['oseledets-file', 'moiva-oseledets-file'],
+    'oseledets-matie-svizh': ['oseledets-matie'], 'pangasius-file-svizh': ['pangasius-file'], 'saira-svizh': ['saira'],
+    'tyliapiia-file-svizh': ['telapiia-file'], 'yeskolar-file-svizh': ['tunets-yeskolar-file'], 'marlin-svizh': ['tunets-yeskolar-file'],
+    'khek-svizh': ['khek'], 'losos-shmatky-svizh': ['losos-shmatky-stripsy-khrebty'], 'losos-farsh-svizh': ['losos-farsh'],
+    'kalmar-tuby-svizh': ['kalmar-tuby'], 'krevetka-svizh': ['krevetka'], 'morskyi-kokteil-svizh': ['morskyi-kokteil'],
+    'ikra-kety-svizh': ['ikra-kety'], 'ikra-moivy-svizh': ['ikra-moivy'], 'ikra-foreli-svizh': ['ikra-foreli-norven'],
+    'burhery-svizh': ['burhery-palychky'], 'vakame-svizh': ['vakame'], 'dorado-okhol': ['dorada-okhol'],
+    'lavrak-okhol': ['lavrak-okhol'], 'losos-okhol': ['losos-okhol'], 'forel-okhol': ['forel-okhol'],
+    'som-klariievyi-okhol': ['som-klariievyi-okhol'],
+}
+for _p_ in PRODUCTS:
+    if _p_['id'] in _DOC:
+        _p_['docs'] = _DOC[_p_['id']]
+
 # Район вилову для наклейки на цінник і картки (оновлювати разом з _BATCH)
 _AQ = 'аквакультура (ферма)'
 _AREA = {
