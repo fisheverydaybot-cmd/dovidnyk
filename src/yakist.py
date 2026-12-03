@@ -3,6 +3,9 @@
 # group: ryba | more | ikra | inshe. cards: id карток p/, до яких документ стосується. sum: коротко з документа (необовʼязково).
 UPDATED = '02.12.2026'
 DOCS = [
+    {'id': 'deklaratsiia-6-vyalena', 'title': 'Декларація виробника № 6 від 03.12.2026 — вʼялена риба (ТОВ «Фіш-Максимум Трейд»)', 'group': 'vlasne',
+     'cards': ['bychok-vyal', 'verikhou-vyal', 'dorado-vyal', 'kambala-vyal', 'koriushka-vyal', 'losos-vyal', 'losos-khrebty-vyal', 'moiva-vyal', 'plitka-vyal', 'gustera-vyal', 'putasu-vyal', 'synets-vyal', 'skumbriya-vyal'],
+     'sum': 'Бичок, варіхоу, дорадо, камбала, корюшка, лосось, хребет лосося, мойва, плітка, плоскирка, путасу, синець, скумбрія вʼялені; виготовлено 13.11–01.12.2026; від 0 до +8 °C; 15–60 діб.'},
     {'id': 'brotola-nototeniia-barabulka-king-klip', 'title': 'Бротола тушка с/м, нототенія тушка с/м, барабулька ціла с/м, кінг кліп тушка с/м, кижуч', 'group': 'ryba',
      'cards': ['brotola-svizh'], 'sum': 'Бротола (Brotula barbata): країна походження Сенегал; виробництво 15.03–07.04.2026; термін придатності 24 місяці.'},
     {'id': 'kambala-bg', 'title': 'Камбала с/м без голови', 'group': 'ryba',  # інший постачальник, не картка kambala-svizh (з головою)
@@ -40,4 +43,4 @@ DOCS = [
     {'id': 'burhery-palychky', 'title': 'Бургери, палички рибні с/м', 'group': 'inshe'},
     {'id': 'vakame', 'title': 'Салат з маринованих водоростей вакаме, морожений', 'group': 'inshe'},
 ]
-GROUPS = [('ryba', 'Риба: свіжоморожена і охолоджена'), ('more', 'Морепродукти'), ('ikra', 'Ікра'), ('inshe', 'Інше')]
+GROUPS = [('vlasne', 'Власне виробництво: декларації виробника'), ('ryba', 'Риба: свіжоморожена і охолоджена'), ('more', 'Морепродукти'), ('ikra', 'Ікра'), ('inshe', 'Інше')]
