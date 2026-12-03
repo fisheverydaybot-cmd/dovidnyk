@@ -3305,9 +3305,9 @@ function tkKey(shopId, code) {
 }
 function tkFileKey(shopId, op, docId) { return shopId + '|' + op + '|' + docId; }
 function tkView(f) {
-  var s = currentShop(), op = currentOp(s);
+  var s = currentShop();
   var h = '<a class="back" href="#">← Усі розділи</a><h2>🗂 Документи точки</h2>' +
-    '<p class="sub">Оберіть свій магазин і оператора — побачите, які документи РРО мають лежати в папці біля каси, і скани цих документів.</p>' + shopPicker();
+    '<p class="sub">Оберіть свій магазин — побачите, які документи РРО мають лежати в папці біля каси кожного оператора, і скани цих документів.</p>' + shopPicker().replace(/<label>Оператор<select[\s\S]*?<\/select><\/label>/, '').replace(/<div class="op1">[\s\S]*?<\/div>/, '');
   h += '<p class="warn"><strong>Скан не замінює папір.</strong> Під час перевірки показуйте документи з папки біля каси. Скан потрібен, щоб знайти номер каси, звірити реквізити і швидко відновити документ, якщо він загубився. <a href="#q-rro-dokumenty">Чому так</a></p>';
   if (!s) { main.innerHTML = h; return; }
   var sh = TK.shops[s.id], unlocked = !!tkKeys[s.id];
@@ -3315,14 +3315,16 @@ function tkView(f) {
     h += '<div class="qfish"><label class="full">Код точки (його дає старший продавець)<input id="tk-code" inputmode="numeric" autocomplete="off" style="font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></label>' +
       '<button class="btn" id="tk-open">Відкрити скани</button><p id="tk-msg" class="warn" hidden></p></div>';
   }
-  h += '<h3>Папка «Документи РРО — ' + esc(op) + '»</h3><ul class="flist">' + TDOCS.map(function (d) {
-    var fl = TK.files[tkFileKey(s.id, op, d.id)] || [];
-    var btn = d.noscan ? '' : !fl.length ? '<small>Скан ще не додано</small>' :
-      unlocked ? fl.map(function (x, i) { return '<button class="btn ghost" data-tk="' + esc(tkFileKey(s.id, op, d.id)) + '|' + i + '">' + esc(x.label || 'Скан') + '</button>'; }).join(' ') :
-      '<small>🔒 Скан є — введіть код точки</small>';
-    return '<li><div><strong>' + esc(d.title) + '</strong><small>На точці: ' + esc(d.keep) + (d.why ? ' · ' + esc(d.why) : '') + '</small></div><div>' + btn + '</div></li>';
-  }).join('') + '</ul>';
-  if (s.ops.length > 1) h += '<p class="note">На цій точці працюють два оператори. Кожен має свою касу і свою папку: перемкніть «Оператор» угорі, щоб побачити другу папку.</p>';
+  s.ops.forEach(function (op) {
+    h += '<h3>Папка «Документи РРО — ' + esc(op) + '»</h3><ul class="flist">' + TDOCS.map(function (d) {
+      var fl = TK.files[tkFileKey(s.id, op, d.id)] || [];
+      var btn = d.noscan ? '' : !fl.length ? '<small>Скан ще не додано</small>' :
+        unlocked ? fl.map(function (x, i) { return '<button class="btn ghost" data-tk="' + esc(tkFileKey(s.id, op, d.id)) + '|' + i + '">' + esc(x.label || 'Скан') + '</button>'; }).join(' ') :
+        '<small>🔒 Скан є — введіть код точки</small>';
+      return '<li><div><strong>' + esc(d.title) + '</strong><small>На точці: ' + esc(d.keep) + (d.why ? ' · ' + esc(d.why) : '') + '</small></div><div>' + btn + '</div></li>';
+    }).join('') + '</ul>';
+  });
+  if (s.ops.length > 1) h += '<p class="note">На цій точці два оператори. Кожен має свою касу і свою папку з документами.</p>';
   main.innerHTML = h;
   var code = store('tkcode-' + s.id);
   if (sh && !unlocked && code) tkKey(s.id, code).then(function (k) { tkKeys[s.id] = k; tkView(); }, function () {});
@@ -3788,6 +3790,7 @@ function route() {
   if (h === 'yak') return viewHelp();
   if (h === 'qr') return viewQR();
   if (h === 'dokumenty-tochky') return tkView();
+  if (/^tk:/.test(h)) { var ref = decodeURIComponent(h.slice(3)); if (tkKeys[ref.split('|')[0]]) return tkOpen(ref); location.replace('#dokumenty-tochky'); return; }
   if (/^q-/.test(h)) { var q = ALLQ.filter(function (x) { return 'q-' + x.id === h; })[0]; if (q) return viewQuestion(q); }
   var s = DATA.sections.filter(function (x) { return x.id === h; })[0]; if (s) return viewSection(s);
   viewHome();
@@ -3796,7 +3799,7 @@ function route() {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-print]');
   if (b) { e.preventDefault(); printForm(b.getAttribute('data-print')); return; }
-  var t = e.target.closest('[data-tk]'); if (t) { e.preventDefault(); tkOpen(t.getAttribute('data-tk')); return; }
+  var t = e.target.closest('[data-tk]'); if (t) { e.preventDefault(); location.hash = 'tk:' + encodeURIComponent(t.getAttribute('data-tk')); return; }
   if (e.target.id === 'tk-open') { e.preventDefault(); tkUnlock(); return; }
   if (e.target.id === 'modal') hideModal();
 });
