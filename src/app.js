@@ -190,6 +190,78 @@ function shopPicker() {
   return html + '</div>';
 }
 
+// ---------- Документи точки (РРО) ----------
+// Скани лежать на публічному сайті лише зашифрованими (AES-GCM, ключ з коду точки через PBKDF2).
+// Дані про скани: src/tochky.json (створює src/gen_tochky.py), вставляє build.py як TOCHKY.
+var TDOCS = [
+  { id: 'rro-posv', title: 'Реєстраційне посвідчення РРО', keep: 'Оригінал або паперова копія', why: 'Порядок № 547, розд. III п. 4' },
+  { id: 'oplomb', title: 'Остання довідка про опломбування РРО', keep: 'Оригінал (так вимагає ГУ ДПС у Полтавській обл.)', why: 'Порядок № 547, розд. III п. 4' },
+  { id: 'koro', title: 'Книга обліку розрахункових операцій (КОРО)', keep: 'Оригінал, записи за кожну зміну — якщо КОРО зареєстрована на цей РРО', why: 'Чи є КОРО, видно внизу реєстраційного посвідчення' },
+  { id: 'rk', title: 'Розрахункова книжка', keep: 'Оригінал — якщо зареєстрована разом з КОРО', why: 'Без КОРО при поломці каси або без світла не продаємо' },
+  { id: 'z', title: 'Z-звіти за кожен день', keep: 'Паперові чеки до передачі в бухгалтерію', why: '', noscan: true }
+];
+var TK = typeof TOCHKY !== 'undefined' ? TOCHKY : { shops: {}, files: {} };
+var tkKeys = {};
+function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function tkKey(shopId, code) {
+  var sh = TK.shops[shopId]; if (!sh || !window.crypto || !crypto.subtle) return Promise.reject(new Error('nocrypto'));
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey('raw', enc.encode(code.trim()), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(sh.salt), iterations: sh.iter, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  }).then(function (key) {
+    var c = b64(sh.check);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: c.slice(0, 12) }, key, c.slice(12)).then(function () { return key; });
+  });
+}
+function tkFileKey(shopId, op, docId) { return shopId + '|' + op + '|' + docId; }
+function tkView(f) {
+  var s = currentShop(), op = currentOp(s);
+  var h = '<a class="back" href="#">← Усі розділи</a><h2>🗂 Документи точки</h2>' +
+    '<p class="sub">Оберіть свій магазин і оператора — побачите, які документи РРО мають лежати в папці біля каси, і скани цих документів.</p>' + shopPicker();
+  h += '<p class="warn"><strong>Скан не замінює папір.</strong> Під час перевірки показуйте документи з папки біля каси. Скан потрібен, щоб знайти номер каси, звірити реквізити і швидко відновити документ, якщо він загубився. <a href="#q-rro-dokumenty">Чому так</a></p>';
+  if (!s) { main.innerHTML = h; return; }
+  var sh = TK.shops[s.id], unlocked = !!tkKeys[s.id];
+  if (sh && !unlocked) {
+    h += '<div class="qfish"><label class="full">Код точки (його дає старший продавець)<input id="tk-code" inputmode="numeric" autocomplete="off" style="font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></label>' +
+      '<button class="btn" id="tk-open">Відкрити скани</button><p id="tk-msg" class="warn" hidden></p></div>';
+  }
+  h += '<h3>Папка «Документи РРО — ' + esc(op) + '»</h3><ul class="flist">' + TDOCS.map(function (d) {
+    var fl = TK.files[tkFileKey(s.id, op, d.id)] || [];
+    var btn = d.noscan ? '' : !fl.length ? '<small>Скан ще не додано</small>' :
+      unlocked ? fl.map(function (x, i) { return '<button class="btn ghost" data-tk="' + esc(tkFileKey(s.id, op, d.id)) + '|' + i + '">' + esc(x.label || 'Скан') + '</button>'; }).join(' ') :
+      '<small>🔒 Скан є — введіть код точки</small>';
+    return '<li><div><strong>' + esc(d.title) + '</strong><small>На точці: ' + esc(d.keep) + (d.why ? ' · ' + esc(d.why) : '') + '</small></div><div>' + btn + '</div></li>';
+  }).join('') + '</ul>';
+  if (s.ops.length > 1) h += '<p class="note">На цій точці працюють два оператори. Кожен має свою касу і свою папку: перемкніть «Оператор» угорі, щоб побачити другу папку.</p>';
+  main.innerHTML = h;
+  var code = store('tkcode-' + s.id);
+  if (sh && !unlocked && code) tkKey(s.id, code).then(function (k) { tkKeys[s.id] = k; tkView(); }, function () {});
+  if (f) f();
+}
+function tkUnlock() {
+  var s = currentShop(), inp = $('#tk-code'), msg = $('#tk-msg'); if (!s || !inp) return;
+  tkKey(s.id, inp.value).then(function (k) { tkKeys[s.id] = k; store('tkcode-' + s.id, inp.value.trim()); tkView(); },
+    function (e) { msg.hidden = false; msg.textContent = e && e.message === 'nocrypto' ? 'Цей браузер не відкриває скани. Відкрийте довідник у Chrome або Safari.' : 'Код не підходить. Перевірте код своєї точки.'; });
+}
+function tkOpen(ref) {
+  var p = ref.split('|'), i = +p.pop(), k = p.join('|'), x = (TK.files[k] || [])[i], key = tkKeys[p[0]];
+  if (!x || !key) return;
+  var d = TDOCS.filter(function (t) { return t.id === p[2]; })[0];
+  main.innerHTML = '<a class="back" href="#dokumenty-tochky">← Документи точки</a><h2>' + esc(d ? d.title : 'Скан') + '</h2><p class="sub">' + esc(p[1]) + ' · ' + esc(x.label) + '</p>' +
+    '<p class="warn">Це копія для довідки. Паперовий документ має лежати в папці біля каси.</p><div id="tk-pages"><p class="sub">Відкриваю…</p></div>';
+  window.scrollTo(0, 0);
+  Promise.all(x.pages.map(function (f) {
+    return fetch(f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+      var u = new Uint8Array(buf);
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12));
+    });
+  })).then(function (pl) {
+    $('#tk-pages').innerHTML = pl.map(function (b, n) {
+      return '<img alt="Сторінка ' + (n + 1) + '" style="width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff" src="' + URL.createObjectURL(new Blob([b], { type: x.type })) + '">';
+    }).join('');
+  }).catch(function () { $('#tk-pages').innerHTML = '<p class="warn">Не вдалося відкрити скан. Перевірте інтернет і спробуйте ще раз.</p>'; });
+}
+
 // ---------- Подання ----------
 var main = document.getElementById('main');
 
@@ -201,6 +273,7 @@ function viewHome() {
   '<a class="tile alt" href="#blanky"><span class="ico">🖨</span><span>Бланки для друку</span><small>' + FORMS.length + ' бланків</small></a>' +
   (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/"><span class="ico">🐟</span><span>Картки риби</span><small>' + CARDS.length + ' описів продукції</small></a>' : '') +
   (typeof YAKIST !== 'undefined' ? '<a class="tile alt" href="yakist/"><span class="ico">📄</span><span>Документи про якість</span><small>' + YAKIST.n + ' документів постачальників</small></a>' : '') +
+  '<a class="tile alt" href="#dokumenty-tochky"><span class="ico">🗂</span><span>Документи точки</span><small>РРО: посвідчення, опломбування</small></a>' +
   '<a class="tile alt" href="#yak"><span class="ico">ℹ️</span><span>Як користуватися</span><small>і QR-наклейки</small></a></div>';
   main.innerHTML = h;
 }
@@ -624,6 +697,7 @@ function route() {
   if (h === 'blanky') return viewForms();
   if (h === 'yak') return viewHelp();
   if (h === 'qr') return viewQR();
+  if (h === 'dokumenty-tochky') return tkView();
   if (/^q-/.test(h)) { var q = ALLQ.filter(function (x) { return 'q-' + x.id === h; })[0]; if (q) return viewQuestion(q); }
   var s = DATA.sections.filter(function (x) { return x.id === h; })[0]; if (s) return viewSection(s);
   viewHome();
@@ -632,11 +706,14 @@ function route() {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-print]');
   if (b) { e.preventDefault(); printForm(b.getAttribute('data-print')); return; }
+  var t = e.target.closest('[data-tk]'); if (t) { e.preventDefault(); tkOpen(t.getAttribute('data-tk')); return; }
+  if (e.target.id === 'tk-open') { e.preventDefault(); tkUnlock(); return; }
   if (e.target.id === 'modal') hideModal();
 });
 document.addEventListener('change', function (e) {
   if (e.target.id === 'pick-shop') { store('shop', e.target.value); var box = e.target.closest('.picker'); box.outerHTML = shopPicker(); updPdf(); }
   if (e.target.id === 'pick-op') { var s = currentShop(); if (s) store('op-' + s.id, e.target.value); updPdf(); }
+  if ((e.target.id === 'pick-shop' || e.target.id === 'pick-op') && location.hash === '#dokumenty-tochky') tkView();
 });
 var sf = document.getElementById('search');
 var timer;
