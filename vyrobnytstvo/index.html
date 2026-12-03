@@ -60,6 +60,14 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 .btn{background:var(--c);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 a.btn{display:inline-block;text-decoration:none}
 [hidden]{display:none!important}
+.tts{margin:0 0 12px}
+.tts-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tts-play{font-size:17px;padding:11px 18px}
+.tts-voice{font-size:14px;padding:7px 8px;max-width:150px}
+.tts-msg{margin:10px 0 0;line-height:1.45}
+.qlist li.tts-now a{background:#fff4c2;border-color:#e6c84f}
+.tts-now{background:#fff4c2!important;border-radius:6px;box-shadow:0 0 0 4px #fff4c2;transition:background .2s}
+@media print{.tts{display:none}}
 .btn.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}
 .flist{list-style:none;padding:0;margin:12px 0}
 .flist li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
@@ -71,7 +79,7 @@ select,input[type=url]{font:inherit;font-size:16px;padding:9px 10px;border:1px s
 .op1{align-self:flex-end;font-size:14px;color:var(--q);padding-bottom:10px}
 .sub{color:var(--q);margin:4px 0 8px}
 .warn{background:var(--warn);padding:10px 12px;border-radius:10px;font-size:14px}
-.qsel{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;max-height:340px;overflow:auto;font-size:15px}
+.qfish{background:#eef7fb;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;font-size:15px}.qfish .btn{display:block;margin-top:10px;text-align:center;text-decoration:none}.qsel{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;max-height:340px;overflow:auto;font-size:15px}
 .actions{margin:12px 0}
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sticker{border:1px dashed #9aa6ae;border-radius:8px;padding:10px;text-align:center;background:#fff;break-inside:avoid}
@@ -907,9 +915,9 @@ body.pv-open{overflow:hidden}
 | ТУ У 10.20.23-2599110837-**004**:2023 | Риба пряного соління і маринована | 2023 | чекає нової редакції |
 | ТУ У 10.85.12-2599110837-**005**:2023 | Рибні ковбасні вироби, рулети, шинки | 2023 | чекає нової редакції |
 | ТУ У 15.20.12-2599110837-**006**:2023 | Риба морожена (морська, річкова) | 2023 | чекає нової редакції |
-| ТУ У 10.20.23-2599110837-**006:2026** | Риба холодного копчення | 2026 | чекає перевірки |
+| ТУ У 10.20.23-2599110837-**006:2026** | Риба холодного копчення | нова, 20.03.2026 | ✅ 03.12.2026, є зауваження |
 | ТУ У 10.20-2599110837-**007:2026** | Риба вʼялена | 2026 | чекає перевірки |
-| ТУ У 10.20.23-2599110837-**008:2026** | Риба солона | 2026 | чекає перевірки |
+| ТУ У 10.20.23-2599110837-**008:2026** | Риба солона і слабосолона | нова, 20.03.2026 | ✅ 03.12.2026, є зауваження |
 
 Скани ТУ зберігаються в папці проєкту «vyrobnytstvo/tu». Паперові оригінали — у технолога.
 
@@ -934,6 +942,54 @@ body.pv-open{overflow:hidden}
 
 Документ: ТУ У 10.20-2599110837-001:2026.
 
+### ТУ 006:2026 — риба холодного копчення {#tu-006}
+
+Поширюється на рибу всіх видів холодного копчення: лососеві, сигові, дрібна, морська і прісноводна риба.
+
+| Показник | Норма |
+|---|---|
+| Гатунки | **без поділу на гатунки** (п. 4.5) |
+| Сіль у мʼясі | лососеві 4–7 %; мойва, салака, бичок 4–8 %; прісноводна (короп, лящ, товстолоб, сом, карась) 5–8 % |
+| Вологість | морська і лососеві 50–66 %; прісноводна 45–62 % |
+| Бензопірен | не більше 0,002 мг/кг |
+| Гістамін (лососеві, оселедцеві) | не більше 100 мг/кг |
+
+1. Копчення — димом листяних порід (вільха, бук, дуб, ясен, плодові) **не вище +30 °C**. Хвойні породи, фарбована чи пліснява деревина — заборонено.
+2. **Короп, лящ, товстолоб, сом, карась — тільки розібрані.** Лящ і карась — патрані з головою (зябра видалити) або тушки. Нерозібраними їх коптити не можна.
+3. Приймання сировини: заморожена — не вище −18 °C у товщі; охолоджена — від 0 до −2 °C. Прісноводна риба — з ветдокументами про паразитологічну безпечність.
+4. Зберігання без вакууму (валом у ящиках, вологість 75–80 %): від 0 до −5 °C — **30 діб**; від 0 до +2 °C — **15 діб**. При реалізації до +20 °C — не більше **72 годин**.
+5. У вакуумі або МГС, від 0 до −4 °C: ціла риба (тушка, патрана) — **45 діб**; нарізка (шматки, теша, балик) — **30 діб**; філе — **45 діб**. Після відкриття пакета — 0…+6 °C, вжити за **3 доби**.
+6. Етикетка: назва виду риби і вид розбирання, склад (з сіллю), алерген **риба**, «розморожено» (якщо сировина морожена), маса нетто, харчова цінність, вжити до / дата виготовлення і строк, умови зберігання, номер ТУ. Для вакууму — ще **дата пакування**.
+7. Пакування: вакуум/МГС, полімерні ящики до 5 кг, гофроящики до 10 кг (застелені пергаментом або підпергаментом).
+
+Документ: ТУ У 10.20.23-2599110837-006:2026.
+
+### ТУ 008:2026 — риба солона і слабосолона {#tu-008}
+
+Асортимент: оселедець атлантичний, скумбрія атлантична, лососеві (сьомга, форель, горбуша тощо), тюлька та інша дрібна риба — цілі, патрані, філе, шматочки, рулети. Виробник може доповнювати асортимент схожими видами.
+
+| Категорія | Сіль у мʼясі |
+|---|---|
+| Слабосолона | 3,0–5,0 % |
+| Солона | понад 5,0 до 8,0 % |
+
+1. У назві на етикетці — вид риби, **ступінь соління** і вид розбирання, наприклад «Оселедець атлантичний слабосолоний філе».
+2. Тюльку та іншу дрібну рибу солять тільки нерозібраною; пошкоджену тюльку з розірваним черевцем на слабосолону не беруть.
+3. Строки придатності (табл. 5):
+
+| Пакування | Продукція | Температура | Строк |
+|---|---|---|---|
+| Вакуум / МГС | слабосолона нерозібрана | від 0 до −6 °C | 35 діб |
+| Вакуум / МГС | слабосолона розібрана (філе, шматки, нарізка) | від 0 до +4 °C | 21 доба |
+| Пакети без вакууму | слабосолона нерозібрана/розібрана | від 0 до +4 °C | 5 діб |
+| Відра, банки (у тузлуку чи олії) | тюлька, дрібна риба нерозібрана | від 0 до −8 °C | 2 міс. |
+| Відра, банки | оселедець, скумбрія (тушка, шматочки) | від 0 до +4 °C | 30 діб |
+
+4. Етикетка: назва, виробник з адресою і телефоном, адреса потужності, маса нетто, склад, алерген **риба**, штрихкод, повна харчова цінність (жири, з них насичені; вуглеводи, з них цукри; білки; сіль) і енергетична цінність у кДж і ккал, «вжити до», умови зберігання, **номер партії**.
+5. В одному пакованні — одна назва, один вид розбирання, одна категорія соління, одна дата виготовлення.
+
+Документ: ТУ У 10.20.23-2599110837-008:2026. *Усередині скану стоїть номер 007:2026 — це помилка, її має виправити технолог.*
+
 ### Як часто здавати продукцію в лабораторію? {#laboratoriia}
 
 За новими редакціями ТУ 2026 (перша — ТУ 001:2026, салака вʼялена):
@@ -945,6 +1001,8 @@ body.pv-open{overflow:hidden}
 | Сальмонела, лістерії | за планом виробничого контролю НАССР |
 | Важкі метали, гістамін, N-нітрозаміни, пестициди, радіонукліди | **не рідше 1 разу на рік** |
 | Паразити | за програмою моніторингу (оцінка ризику сировини) |
+
+Для холодного копчення (ТУ 006:2026) строки інші: мікробіологія — **не рідше 1 разу на квартал**, сальмонела і лістерії — **не рідше 1 разу на пів року**, контамінанти і паразитологія — **не рідше 1 разу на рік**.
 
 Норми безпечності — за наказами МОЗ № 548 (мікробіологія) і № 368 (контамінанти). Кожну партію супроводжує декларація виробника (якісне посвідчення).
 
@@ -3492,6 +3550,79 @@ function shopPicker() {
   return html + '</div>';
 }
 
+// ---------- Документи точки (РРО) ----------
+// Скани лежать на публічному сайті лише зашифрованими (AES-GCM, ключ з коду точки через PBKDF2).
+// Дані про скани: src/tochky.json (створює src/gen_tochky.py), вставляє build.py як TOCHKY.
+var TDOCS = [
+  { id: 'rro-posv', title: 'Реєстраційне посвідчення РРО', keep: 'Оригінал або паперова копія', why: 'Порядок № 547, розд. III п. 4' },
+  { id: 'oplomb', title: 'Остання довідка про опломбування РРО', keep: 'Оригінал (так вимагає ГУ ДПС у Полтавській обл.)', why: 'Порядок № 547, розд. III п. 4' },
+  { id: 'podatok', title: 'Витяг з реєстру платників єдиного податку (ФОП) / платників ПДВ (ТОВ)', keep: 'Копія для довідки, на перевірці її не вимагають', why: 'Група єдиного податку, ставка, види діяльності (КВЕД)' },
+  { id: 'yedr', title: 'Свідоцтво про реєстрацію ФОП / юридичної особи (виписка з ЄДР)', keep: 'Копія для довідки, на перевірці її не вимагають', why: 'З 2016 р. замість свідоцтва видають виписку або витяг з ЄДР' }
+];
+var TK = typeof TOCHKY !== 'undefined' ? TOCHKY : { shops: {}, files: {} };
+var tkKeys = {};
+function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function tkKey(shopId, code) {
+  var sh = TK.shops[shopId]; if (!sh || !window.crypto || !crypto.subtle) return Promise.reject(new Error('nocrypto'));
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey('raw', enc.encode(code.trim()), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(sh.salt), iterations: sh.iter, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  }).then(function (key) {
+    var c = b64(sh.check);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: c.slice(0, 12) }, key, c.slice(12)).then(function () { return key; });
+  });
+}
+function tkFileKey(shopId, op, docId) { return shopId + '|' + op + '|' + docId; }
+function tkView(f) {
+  var s = currentShop();
+  var h = '<a class="back" href="#">← Усі розділи</a><h2>🗂 Документи точки</h2>' +
+    '<p class="sub">Оберіть свій магазин — побачите, які документи кожного оператора мають лежати в папці біля каси, і їх скани.</p>' + shopPicker().replace(/<label>Оператор<select[\s\S]*?<\/select><\/label>/, '').replace(/<div class="op1">[\s\S]*?<\/div>/, '');
+  h += '<p class="warn"><strong>Скан не замінює папір.</strong> Під час перевірки показуйте документи з папки біля каси. Скан потрібен, щоб знайти номер каси, звірити реквізити і швидко відновити документ, якщо він загубився. <a href="#q-rro-dokumenty">Чому так</a></p>';
+  if (!s) { main.innerHTML = h; return; }
+  var sh = TK.shops[s.id], unlocked = !!tkKeys[s.id];
+  if (sh && !unlocked) {
+    h += '<div class="qfish"><label class="full">Код точки (його дає старший продавець)<input id="tk-code" inputmode="numeric" autocomplete="off" style="font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></label>' +
+      '<button class="btn" id="tk-open">Відкрити скани</button><p id="tk-msg" class="warn" hidden></p></div>';
+  }
+  s.ops.forEach(function (op) {
+    h += '<h3>Папка «Документи — ' + esc(op) + '»</h3><ul class="flist">' + TDOCS.map(function (d) {
+      var fl = TK.files[tkFileKey(s.id, op, d.id)] || [];
+      var btn = d.noscan ? '' : !fl.length ? '<small>Скан ще не додано</small>' :
+        unlocked ? fl.map(function (x, i) { return '<button class="btn ghost" data-tk="' + esc(tkFileKey(s.id, op, d.id)) + '|' + i + '">' + esc(x.label || 'Скан') + '</button>'; }).join(' ') :
+        '<small>🔒 Скан є — введіть код точки</small>';
+      return '<li><div><strong>' + esc(d.title) + '</strong><small>На точці: ' + esc(d.keep) + (d.why ? ' · ' + esc(d.why) : '') + '</small></div><div>' + btn + '</div></li>';
+    }).join('') + '</ul>';
+  });
+  if (s.ops.length > 1) h += '<p class="note">На цій точці два оператори. Кожен має свою касу і свою папку з документами.</p>';
+  main.innerHTML = h;
+  var code = store('tkcode-' + s.id);
+  if (sh && !unlocked && code) tkKey(s.id, code).then(function (k) { tkKeys[s.id] = k; tkView(); }, function () {});
+  if (f) f();
+}
+function tkUnlock() {
+  var s = currentShop(), inp = $('#tk-code'), msg = $('#tk-msg'); if (!s || !inp) return;
+  tkKey(s.id, inp.value).then(function (k) { tkKeys[s.id] = k; store('tkcode-' + s.id, inp.value.trim()); tkView(); },
+    function (e) { msg.hidden = false; msg.textContent = e && e.message === 'nocrypto' ? 'Цей браузер не відкриває скани. Відкрийте довідник у Chrome або Safari.' : 'Код не підходить. Перевірте код своєї точки.'; });
+}
+function tkOpen(ref) {
+  var p = ref.split('|'), i = +p.pop(), k = p.join('|'), x = (TK.files[k] || [])[i], key = tkKeys[p[0]];
+  if (!x || !key) return;
+  var d = TDOCS.filter(function (t) { return t.id === p[2]; })[0];
+  main.innerHTML = '<a class="back" href="#dokumenty-tochky">← Документи точки</a><h2>' + esc(d ? d.title : 'Скан') + '</h2><p class="sub">' + esc(p[1]) + ' · ' + esc(x.label) + '</p>' +
+    '<p class="warn">Це копія для довідки. Паперовий документ має лежати в папці біля каси.</p><div id="tk-pages"><p class="sub">Відкриваю…</p></div>';
+  window.scrollTo(0, 0);
+  Promise.all(x.pages.map(function (f) {
+    return fetch(f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+      var u = new Uint8Array(buf);
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12));
+    });
+  })).then(function (pl) {
+    $('#tk-pages').innerHTML = pl.map(function (b, n) {
+      return '<img alt="Сторінка ' + (n + 1) + '" style="width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff" src="' + URL.createObjectURL(new Blob([b], { type: x.type })) + '">';
+    }).join('');
+  }).catch(function () { $('#tk-pages').innerHTML = '<p class="warn">Не вдалося відкрити скан. Перевірте інтернет і спробуйте ще раз.</p>'; });
+}
+
 // ---------- Подання ----------
 var main = document.getElementById('main');
 
@@ -3502,24 +3633,39 @@ function viewHome() {
   }).join('') +
   '<a class="tile alt" href="#blanky"><span class="ico">🖨</span><span>Бланки для друку</span><small>' + FORMS.length + ' бланків</small></a>' +
   '<a class="tile alt" href="etyketky/"><span class="ico">🏷️</span><span>Етикетки для Zebra</span><small>друк з QR</small></a>' +
+  (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/"><span class="ico">🐟</span><span>Картки риби</span><small>' + CARDS.length + ' описів продукції</small></a>' : '') +
+  (typeof YAKIST !== 'undefined' ? '<a class="tile alt" href="yakist/"><span class="ico">📄</span><span>Документи про якість</span><small>' + YAKIST.n + ' документів постачальників</small></a>' : '') +
+  '<a class="tile alt" href="#dokumenty-tochky"><span class="ico">🗂</span><span>Документи точки</span><small>РРО, опломбування, реєстрація</small></a>' +
   '<a class="tile alt" href="#yak"><span class="ico">ℹ️</span><span>Як користуватися</span><small>і QR-наклейки</small></a></div>';
   main.innerHTML = h;
 }
 
 function viewSection(s) {
   var h = '<a class="back" href="#">← Усі розділи</a><h2>' + (ICONS[s.num] || '') + ' ' + esc(s.name) + '</h2>';
+  h += ttsBar('Прослухати весь розділ');
   h += '<ul class="qlist">' + s.qs.map(function (q) { return '<li><a href="#q-' + q.id + '">' + esc(q.title) + '</a></li>'; }).join('') + '</ul>';
   if (s.notes) h += '<div class="note">' + s.notes + '</div>';
   main.innerHTML = h;
+  var lis = main.querySelectorAll('.qlist li');
+  ttsAttach(main, function (list) {
+    add(list, 'Розділ: ' + s.name, null);
+    s.qs.forEach(function (q, k) {
+      var tmp = document.createElement('div'); tmp.innerHTML = q.html;
+      var part = []; add(part, 'Питання ' + (k + 1) + '. ' + q.title, null); collect(tmp, part);
+      part.forEach(function (c) { c.el = lis[k]; list.push(c); });
+    });
+  });
 }
 
 function viewQuestion(q) {
   var s = q.section, idx = s.qs.indexOf(q);
-  var h = '<a class="back" href="#' + s.id + '">← ' + esc(s.name) + '</a><article class="card"><h2>' + esc(q.title) + '</h2>' + q.html + '</article>';
+  var h = '<a class="back" href="#' + s.id + '">← ' + esc(s.name) + '</a><article class="card"><h2>' + esc(q.title) + '</h2>' + ttsBar('Прослухати') + q.html + '</article>';
   var others = s.qs.filter(function (x) { return x !== q; }).slice(0, 4);
   if (others.length) h += '<h3 class="more">Ще в цьому розділі</h3><ul class="qlist">' + others.map(function (x) { return '<li><a href="#q-' + x.id + '">' + esc(x.title) + '</a></li>'; }).join('') + '</ul>';
   h += '<div class="ask">Не знайшли відповіді або показник поза нормою? Зупиніть процес і зателефонуйте технологу або начальнику дільниці.</div>';
   main.innerHTML = h;
+  var card = $('.card', main);
+  ttsAttach(card, function (list) { add(list, q.title, $('h2', card)); collect(card, list); });
   void idx;
 }
 
@@ -3536,7 +3682,7 @@ function viewForms() {
 function viewHelp() {
   var h = '<a class="back" href="#">← Усі розділи</a><h2>ℹ️ Як користуватися</h2>' + (DATA.intro ? DATA.intro.html : '');
   h += '<h3>Як додати довідник на телефон</h3><ol><li>Відкрийте посилання з групи цеху.</li><li>Android (Chrome): меню ⋮ → «Додати на головний екран».</li><li>iPhone (Safari): кнопка «Поділитися» → «На екран „Додому“».</li></ol>';
-  h += '<h3>QR-наклейки</h3><p>Для начальника дільниці: <a href="#qr">аркуш QR-наклейок для друку</a> і плакат А4 з QR-кодом на головну сторінку довідника. Наклейте їх на посолочні ємності, коптильну камеру, камеру вʼялення, камери зберігання, біля рукомийника — працівник наводить камеру й одразу бачить відповідь.</p>';
+  h += '<h3>QR-наклейки</h3><p>Для начальника дільниці: <a href="#qr">аркуш QR-наклейок для друку</a> і плакат А4 з QR-кодом на головну сторінку довідника. Наклейте їх на посолочні ємності, коптильну камеру, камеру вʼялення, камери зберігання, біля рукомийника — працівник наводить камеру й одразу бачить відповідь. Там же — <a href="vyrobnytstvo/etyketky/#qr">QR-наклейки на цінники свіжомороженої риби</a>.</p>';
   main.innerHTML = h;
 }
 
@@ -3548,6 +3694,8 @@ function viewQR() {
   var h = '<a class="back" href="#yak">← Як користуватися</a><h2>QR-наклейки</h2>' +
     '<label class="full">Адреса сайту довідника<input id="qr-base" type="url" placeholder="https://..." value="' + esc(base) + '"></label>' +
     '<div class="actions"><button class="btn ghost" id="qr-poster">🖨 Плакат А4: QR на головну сторінку</button></div>' +
+    '<div class="qfish"><b>🐟 Свіжоморожена риба: QR на цінник</b><br>Наклейки 57×41 мм для Zebra: назва, країна, район вилову, дата виробництва партії і QR на картку риби з документом про якість. ' +
+    '<a class="btn ghost" href="vyrobnytstvo/etyketky/#qr">Переглянути і друкувати наклейки</a></div>' +
     '<p class="sub">Позначте наклейки:</p><div class="qsel">' +
     '<label><input type="checkbox" value="home"' + (sel.indexOf('home') >= 0 ? ' checked' : '') + '> <b>Головна сторінка довідника (усі відповіді і бланки)</b></label>' +
     ALLQ.map(function (q) { return '<label><input type="checkbox" value="' + q.id + '"' + (sel.indexOf(q.id) >= 0 ? ' checked' : '') + '> ' + esc(q.title) + '</label>'; }).join('') +
@@ -3590,6 +3738,7 @@ function printPoster() {
 }
 
 function viewSearch(term) {
+  ttsStop(); tts.box = null;
   var t = term.toLowerCase().trim().replace(/['’`]/g, 'ʼ');
   var words = t.split(/\s+/).filter(Boolean);
   var hits = ALLQ.map(function (q) {
@@ -3598,9 +3747,15 @@ function viewSearch(term) {
     return { q: q, s: score };
   }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
   var fh = FORMS.filter(function (f) { return words.every(function (w) { return f.title.toLowerCase().indexOf(w.slice(0, Math.max(3, w.length - 2))) >= 0; }); });
+  var ch = typeof CARDS === 'undefined' ? [] : CARDS.filter(function (c) {
+    var k = (c.n + ' ' + c.f + ' ' + c.c).toLowerCase().replace(/[ʼ’'`]/g, "'");
+    return words.every(function (w) { w = w.replace(/[ʼ’'`]/g, "'"); return k.indexOf(w.length > 5 ? w.slice(0, w.length - 2) : w) >= 0; });
+  });
   var h = '<h2>Пошук: «' + esc(term) + '»</h2>';
-  if (!hits.length && !fh.length) h += '<p>Нічого не знайдено. Спробуйте інше слово або <a href="#">перегляньте розділи</a>.</p>';
+  if (!hits.length && !fh.length && !ch.length) h += '<p>Нічого не знайдено. Спробуйте інше слово або <a href="#">перегляньте розділи</a>.</p>';
   h += '<ul class="qlist">' + hits.map(function (x) { return '<li><a href="#q-' + x.q.id + '">' + esc(x.q.title) + '<small>' + esc(x.q.section.name) + '</small></a></li>'; }).join('') + '</ul>';
+  if (ch.length) h += '<h3 class="more">Картки риби</h3><ul class="qlist">' + ch.slice(0, 12).map(function (c) { return '<li><a href="p/' + c.id + '/">' + esc(c.n) + '<small>' + esc(c.c) + '</small></a></li>'; }).join('') + '</ul>' +
+    (ch.length > 12 ? '<p><a href="p/#q=' + encodeURIComponent(term) + '">Усі картки за запитом «' + esc(term) + '» (' + ch.length + ')</a></p>' : '');
   if (fh.length) h += '<h3 class="more">Бланки</h3><div class="forms-row">' + fh.map(function (f) { return '<button class="chip" data-print="' + f.id + '">🖨 ' + esc(f.title) + '</button>'; }).join('') + '</div>';
   main.innerHTML = h;
 }
@@ -3711,14 +3866,201 @@ function printForm(id) {
 function showModal(h) { var m = $('#modal'); $('#modal .box').innerHTML = h; m.hidden = false; }
 function hideModal() { $('#modal').hidden = true; }
 
+// ---------- Прослухати (озвучка браузером) ----------
+var TTS = window.speechSynthesis;
+var tts = { chunks: [], i: 0, on: false, paused: false, token: 0, rate: parseFloat(store('tts-rate')) || 1, box: null };
+var ABBR = { 'НАССР': 'ХАСП', 'ТТН': 'те-те-ен', 'ОПП': 'о-пе-пе', 'ППУ': 'пе-пе-у', 'ФОП': 'фоп', 'ТОВ': 'тов', 'ЄС': 'Євросоюз', 'ДСТУ': 'дсту', 'ГОСТ': 'гост', 'ВР': 'ве-ер', 'EFSA': 'ефса' };
+function plur(n, one, few, many) {
+  var x = Math.abs(parseInt(n, 10)) % 100, y = x % 10;
+  if (x > 10 && x < 20) return many;
+  return y === 1 ? one : (y >= 2 && y <= 4 ? few : many);
+}
+function degWord(n) {
+  var x = Math.abs(parseInt(n, 10)) % 100, y = x % 10;
+  if (/[.,]/.test(n)) return 'градуса';
+  if (x > 10 && x < 20) return 'градусів';
+  if (y === 1) return 'градус';
+  if (y >= 2 && y <= 4) return 'градуси';
+  return 'градусів';
+}
+function speakable(t) {
+  t = ' ' + t + ' ';
+  t = t.replace(/https?:\/\/\S+/g, ' ').replace(/(^|\s)(на\s)?[\w.-]+\.(gov\.ua|com\.ua|ua|eu|com|org)(?=[\s.,)]|$)/g, ' ').replace(/\s?·\s?/g, ', ');
+  t = t.replace(/\s?\/\s?(?=\d+\s?(год|хв|діб))/g, ' протягом ');
+  t = t.replace(/[\u{1F000}-\u{1FAFF}☀-➿️]/gu, ' ');
+  t = t.replace(/(^|[^\p{L}\d])([+−-]?\d+)\s?…\s?(?=[+−-]?\d)/gu, '$1від $2 до ');
+  t = t.replace(/([+−-])\s?(\d+)(?:\s?(?:…|–|—|\.\.\.)\s?([+−-]?)(\d+))?\s?°\s?C/g, function (m, s1, a, s2, b) {
+    var w = function (s) { return s === '+' ? 'плюс ' : (s ? 'мінус ' : ''); };
+    return b ? 'від ' + w(s1) + a + ' до ' + w(s2 || s1) + b + ' ' + degWord(b) : w(s1) + a + ' ' + degWord(a);
+  });
+  t = t.replace(/(\d+(?:[.,]\d+)?)\s?(?:–|—|-)\s?(\d+(?:[.,]\d+)?)\s?°\s?C/g, function (m, a, b) { return 'від ' + a + ' до ' + b + ' ' + degWord(b); });
+  t = t.replace(/(\d+(?:[.,]\d+)?)\s?°\s?C/g, function (m, a) { return a + ' ' + degWord(a); });
+  t = t.replace(/°\s?C/g, 'градусів');
+  t = t.replace(/−\s?(\d)/g, 'мінус $1').replace(/(^|[\s(])\+(\d)/g, '$1плюс $2');
+  t = t.replace(/(\d+)\s?(год|хв|кг)\.?(?!\p{L})/gu, function (m, n, u) {
+    return n + ' ' + (u === 'год' ? plur(n, 'година', 'години', 'годин') : u === 'хв' ? plur(n, 'хвилина', 'хвилини', 'хвилин') : plur(n, 'кілограм', 'кілограми', 'кілограмів'));
+  }).replace(/за кг/g, 'за кілограм');
+  t = t.replace(/(^|[^\d.,])(\d+)\s?–\s?(\d)/g, function (m, p, x, y) { return p + (/від\s$/.test(p) ? '' : 'від ') + x + ' до ' + y; });
+  t = t.replace(/eur-Lex,?/gi, '').replace(/при від/g, 'від');
+  t = t.replace(/(\d)\s?%/g, '$1 відсотків');
+  t = t.replace(/№\s?/g, 'номер ');
+  t = t.replace(/і\/або/g, 'або').replace(/(^|[\s(])ст\.\s/g, '$1стаття ').replace(/(\d)\s?р\.(\s)/g, '$1 року$2');
+  t = t.replace(/\s\/\s|(\p{L})\/(\p{L})/gu, function (m, a, b) { return a ? a + ' або ' + b : ' або '; });
+  t = t.replace(/(^|[^\p{L}])([A-ZА-ЯІЇЄҐ]{2,})(?=[^\p{L}]|$)/gu, function (m, p, w) {
+    if (ABBR[w]) return p + ABBR[w] + ' ';
+    return /^[IVX]+$/.test(w) ? p + w : p + w.toLowerCase();
+  });
+  t = t.replace(/(^|\s)[-•]\s/g, '$1').replace(/[«»"*_|]/g, ' ').replace(/\s—\s/g, ', ').replace(/\s+/g, ' ').replace(/ -(\d)/g, ' $1').replace(/\s+([.,!?:;)])/g, '$1').replace(/[,:]?\s[—–](?=[.]|$)/g, '').replace(/[:,;]\./g, '.').trim();
+  return t;
+}
+function splitText(t) {
+  var parts = [], out = [];
+  t.split(/(?<=[.!?])\s+/).forEach(function (p) {
+    if (parts.length && /^\d+\.$/.test(parts[parts.length - 1])) parts[parts.length - 1] += ' ' + p; else parts.push(p);
+  });
+  parts.forEach(function (p) {
+    p = p.trim(); if (!p) return;
+    while (p.length > 220) { var cut = p.lastIndexOf(',', 200); if (cut < 60) cut = p.lastIndexOf(' ', 200); if (cut < 60) cut = 200; out.push(p.slice(0, cut + 1)); p = p.slice(cut + 1).trim(); }
+    if (p) out.push(p);
+  });
+  return out;
+}
+// Збирає фрагменти тексту з блоків картки; el — що підсвічувати під час читання
+function collect(root, list) {
+  Array.prototype.forEach.call(root.children, function (el) {
+    var tag = el.tagName;
+    if (el.classList.contains('tts') || tag === 'H2') return;
+    if (tag === 'OL' || tag === 'UL') {
+      Array.prototype.forEach.call(el.children, function (li, k) { add(list, (tag === 'OL' ? (k + 1) + '. ' : '') + li.textContent, li); });
+    } else if (el.classList.contains('tw')) {
+      var heads = Array.prototype.map.call(el.querySelectorAll('thead th'), function (x) { return x.textContent.trim(); });
+      Array.prototype.forEach.call(el.querySelectorAll('tbody tr'), function (tr) {
+        var cs = Array.prototype.map.call(tr.children, function (td) { return td.textContent.trim(); });
+        var s = cs[0] + (cs[0] && !/[.:!?]$/.test(cs[0]) ? ':' : '') + ' ' + cs.slice(1).map(function (c, i) { return c && heads.length > 2 && heads[i + 1] ? heads[i + 1] + ' — ' + c : c; }).filter(Boolean).join('. ');
+        add(list, s, tr);
+      });
+    } else if (el.classList.contains('forms-row')) {
+      add(list, Array.prototype.map.call(el.children, function (x) { return x.textContent.trim(); }).join(', ').replace(/:,/g, ':').replace(/\s+/g, ' '), el);
+    } else add(list, el.textContent, el);
+  });
+}
+function add(list, text, el) {
+  var s = speakable(text); if (!s) return;
+  if (!/[.!?:;]$/.test(s)) s += '.';
+  splitText(s).forEach(function (c) { list.push({ t: c, el: el }); });
+}
+function ukVoices() { return TTS ? TTS.getVoices().filter(function (v) { return /^uk/i.test(v.lang); }) : []; }
+function pickVoice() {
+  var vs = ukVoices(), want = store('tts-voice');
+  return vs.filter(function (v) { return v.name === want; })[0] || vs.filter(function (v) { return /Google|Natural|Online|Polina|Lesya/i.test(v.name); })[0] || vs[0] || null;
+}
+function voicesReady(cb) {
+  if (!TTS) return cb();
+  if (TTS.getVoices().length) return cb();
+  var done = false, fin = function () { if (!done) { done = true; cb(); } };
+  try { TTS.addEventListener('voiceschanged', fin, { once: true }); } catch (e) { TTS.onvoiceschanged = fin; }
+  setTimeout(fin, 1200);
+}
+function ttsMsg(h) { var m = tts.box && $('.tts-msg', tts.box); if (m) { m.innerHTML = h || ''; m.hidden = !h; } }
+var NO_VOICE = 'На цьому телефоні немає українського голосу для читання. Як додати (один раз):<br>' +
+  '<b>Android:</b> Налаштування → Спеціальні можливості → Синтез мовлення (Text-to-speech) → Google → ⚙ → Встановити голосові дані → Українська.<br>' +
+  '<b>iPhone:</b> Параметри → Універсальний доступ → Усний вміст → Голоси → Українська.<br>Потім оновіть сторінку.';
+function ttsUI() {
+  if (!tts.box) return;
+  var play = $('.tts-play', tts.box), stop = $('.tts-stop', tts.box);
+  var paused = tts.paused;
+  play.textContent = tts.on ? '⏸ Пауза' : (paused ? '▶ Продовжити' : '🔊 ' + play.getAttribute('data-l'));
+  stop.hidden = !tts.on && !paused;
+  document.querySelectorAll('.tts-now').forEach(function (x) { x.classList.remove('tts-now'); });
+  var c = tts.chunks[tts.i];
+  if ((tts.on || paused) && c && c.el) c.el.classList.add('tts-now');
+}
+function ttsStop() {
+  tts.token++; tts.on = false; tts.paused = false; tts.i = 0;
+  if (TTS) try { TTS.cancel(); } catch (e) { /* ignore */ }
+  ttsUI();
+}
+function ttsNext() {
+  var my = ++tts.token;
+  if (tts.i >= tts.chunks.length) { tts.on = false; tts.paused = false; tts.i = 0; ttsUI(); return; }
+  var c = tts.chunks[tts.i];
+  ttsUI();
+  if (c.el && c.el.scrollIntoView) { var r = c.el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 20) c.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  var u = new SpeechSynthesisUtterance(c.t);
+  var v = pickVoice(); if (v) u.voice = v;
+  u.lang = v ? v.lang : 'uk-UA'; u.rate = tts.rate;
+  u.onend = function () { if (my !== tts.token || !tts.on) return; tts.i++; ttsNext(); };
+  u.onerror = function (e) {
+    if (my !== tts.token || !tts.on) return;
+    if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+    tts.on = false; ttsUI();
+    ttsMsg(e && e.error === 'language-unavailable' ? NO_VOICE : 'Не вдалося увімкнути читання. Спробуйте ще раз або відкрийте довідник у Chrome / Safari.');
+  };
+  TTS.speak(u);
+}
+function ttsToggle() {
+  if (!TTS || !window.SpeechSynthesisUtterance) {
+    ttsMsg(inApp ? 'У Viber/Telegram читання вголос не працює. Натисніть ⋮ угорі → «Відкрити в браузері».' : 'Цей браузер не вміє читати вголос. Відкрийте довідник у Chrome (Android) або Safari (iPhone).');
+    return;
+  }
+  if (tts.on) { tts.token++; tts.on = false; tts.paused = true; try { TTS.cancel(); } catch (e) { /* ignore */ } ttsUI(); return; }
+  voicesReady(function () {
+    var all = TTS.getVoices();
+    if (all.length && !ukVoices().length) { ttsMsg(NO_VOICE); return; }
+    ttsMsg('');
+    try { TTS.cancel(); } catch (e) { /* ignore */ }
+    tts.on = true; tts.paused = false; ttsNext();
+  });
+}
+// Панель «Прослухати»: root — що читати, label — напис на кнопці
+function ttsBar(label) {
+  return '<div class="tts"><div class="tts-row"><button class="btn tts-play" data-l="' + esc(label) + '">🔊 ' + esc(label) + '</button>' +
+    '<button class="btn ghost tts-stop" hidden>⏹ Стоп</button>' +
+    '<button class="chip tts-rate" title="Швидкість">' + String(tts.rate).replace('.', ',') + '×</button></div>' +
+    '<p class="tts-msg warn" hidden></p></div>';
+}
+function ttsAttach(root, before) {
+  ttsStop();
+  tts.box = $('.tts', root);
+  tts.chunks = [];
+  before(tts.chunks);
+  tts.i = 0; ttsUI();
+  voiceSelect();
+}
+function voiceSelect() {
+  var vs = ukVoices();
+  if (tts.box && vs.length > 1 && !$('.tts-voice', tts.box)) {
+    var sel = document.createElement('select'); sel.className = 'tts-voice'; sel.title = 'Голос';
+    var cur = pickVoice();
+    sel.innerHTML = vs.map(function (v) { return '<option' + (cur && cur.name === v.name ? ' selected' : '') + '>' + esc(v.name.replace(/^Microsoft\s+|\s+Online.*$|\s*\(.*\)$/g, '')) + '</option>'; }).join('');
+    sel.onchange = function () { store('tts-voice', vs[sel.selectedIndex].name); };
+    $('.tts-row', tts.box).appendChild(sel);
+  }
+}
+document.addEventListener('click', function (e) {
+  if (!tts.box || !tts.box.contains(e.target)) return;
+  if (e.target.closest('.tts-play')) ttsToggle();
+  else if (e.target.closest('.tts-stop')) ttsStop();
+  else if (e.target.closest('.tts-rate')) {
+    var R = [1, 1.25, 1.5, 0.85]; tts.rate = R[(R.indexOf(tts.rate) + 1) % R.length]; store('tts-rate', tts.rate);
+    e.target.textContent = String(tts.rate).replace('.', ',') + '×';
+    if (tts.on) { tts.token++; try { TTS.cancel(); } catch (x) { /* ignore */ } ttsNext(); }
+  }
+});
+if (TTS) { try { TTS.getVoices(); TTS.addEventListener('voiceschanged', function () { voiceSelect(); }); } catch (e) { /* ignore */ } }
+window.addEventListener('pagehide', function () { ttsStop(); });
+
 // ---------- Маршрутизація ----------
 function route() {
+  ttsStop(); tts.box = null;
   var h = location.hash.replace(/^#/, '');
   window.scrollTo(0, 0);
   if (!h) return viewHome();
   if (h === 'blanky') return viewForms();
   if (h === 'yak') return viewHelp();
   if (h === 'qr') return viewQR();
+  if (h === 'dokumenty-tochky') return tkView();
+  if (/^tk:/.test(h)) { var ref = decodeURIComponent(h.slice(3)); if (tkKeys[ref.split('|')[0]]) return tkOpen(ref); location.replace('#dokumenty-tochky'); return; }
   if (/^q-/.test(h)) { var q = ALLQ.filter(function (x) { return 'q-' + x.id === h; })[0]; if (q) return viewQuestion(q); }
   var s = DATA.sections.filter(function (x) { return x.id === h; })[0]; if (s) return viewSection(s);
   viewHome();
@@ -3727,11 +4069,14 @@ function route() {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-print]');
   if (b) { e.preventDefault(); printForm(b.getAttribute('data-print')); return; }
+  var t = e.target.closest('[data-tk]'); if (t) { e.preventDefault(); location.hash = 'tk:' + encodeURIComponent(t.getAttribute('data-tk')); return; }
+  if (e.target.id === 'tk-open') { e.preventDefault(); tkUnlock(); return; }
   if (e.target.id === 'modal') hideModal();
 });
 document.addEventListener('change', function (e) {
   if (e.target.id === 'pick-shop') { store('shop', e.target.value); var box = e.target.closest('.picker'); box.outerHTML = shopPicker(); updPdf(); }
   if (e.target.id === 'pick-op') { var s = currentShop(); if (s) store('op-' + s.id, e.target.value); updPdf(); }
+  if ((e.target.id === 'pick-shop' || e.target.id === 'pick-op') && location.hash === '#dokumenty-tochky') tkView();
 });
 var sf = document.getElementById('search');
 var timer;
