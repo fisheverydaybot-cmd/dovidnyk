@@ -196,9 +196,7 @@ function shopPicker() {
 var TDOCS = [
   { id: 'rro-posv', title: 'Реєстраційне посвідчення РРО', keep: 'Оригінал або паперова копія', why: 'Порядок № 547, розд. III п. 4' },
   { id: 'oplomb', title: 'Остання довідка про опломбування РРО', keep: 'Оригінал (так вимагає ГУ ДПС у Полтавській обл.)', why: 'Порядок № 547, розд. III п. 4' },
-  { id: 'koro', title: 'Книга обліку розрахункових операцій (КОРО)', keep: 'Оригінал, записи за кожну зміну — якщо КОРО зареєстрована на цей РРО', why: 'Чи є КОРО, видно внизу реєстраційного посвідчення' },
-  { id: 'rk', title: 'Розрахункова книжка', keep: 'Оригінал — якщо зареєстрована разом з КОРО', why: 'Без КОРО при поломці каси або без світла не продаємо' },
-  { id: 'z', title: 'Z-звіти за кожен день', keep: 'Паперові чеки до передачі в бухгалтерію', why: '', noscan: true }
+  { id: 'yedr', title: 'Свідоцтво про реєстрацію ФОП / юридичної особи (виписка з ЄДР)', keep: 'Копія для довідки, на перевірці її не вимагають', why: 'З 2016 р. замість свідоцтва видають виписку або витяг з ЄДР' }
 ];
 var TK = typeof TOCHKY !== 'undefined' ? TOCHKY : { shops: {}, files: {} };
 var tkKeys = {};
@@ -217,7 +215,7 @@ function tkFileKey(shopId, op, docId) { return shopId + '|' + op + '|' + docId; 
 function tkView(f) {
   var s = currentShop();
   var h = '<a class="back" href="#">← Усі розділи</a><h2>🗂 Документи точки</h2>' +
-    '<p class="sub">Оберіть свій магазин — побачите, які документи РРО мають лежати в папці біля каси кожного оператора, і скани цих документів.</p>' + shopPicker().replace(/<label>Оператор<select[\s\S]*?<\/select><\/label>/, '').replace(/<div class="op1">[\s\S]*?<\/div>/, '');
+    '<p class="sub">Оберіть свій магазин — побачите, які документи кожного оператора мають лежати в папці біля каси, і їх скани.</p>' + shopPicker().replace(/<label>Оператор<select[\s\S]*?<\/select><\/label>/, '').replace(/<div class="op1">[\s\S]*?<\/div>/, '');
   h += '<p class="warn"><strong>Скан не замінює папір.</strong> Під час перевірки показуйте документи з папки біля каси. Скан потрібен, щоб знайти номер каси, звірити реквізити і швидко відновити документ, якщо він загубився. <a href="#q-rro-dokumenty">Чому так</a></p>';
   if (!s) { main.innerHTML = h; return; }
   var sh = TK.shops[s.id], unlocked = !!tkKeys[s.id];
@@ -226,7 +224,7 @@ function tkView(f) {
       '<button class="btn" id="tk-open">Відкрити скани</button><p id="tk-msg" class="warn" hidden></p></div>';
   }
   s.ops.forEach(function (op) {
-    h += '<h3>Папка «Документи РРО — ' + esc(op) + '»</h3><ul class="flist">' + TDOCS.map(function (d) {
+    h += '<h3>Папка «Документи — ' + esc(op) + '»</h3><ul class="flist">' + TDOCS.map(function (d) {
       var fl = TK.files[tkFileKey(s.id, op, d.id)] || [];
       var btn = d.noscan ? '' : !fl.length ? '<small>Скан ще не додано</small>' :
         unlocked ? fl.map(function (x, i) { return '<button class="btn ghost" data-tk="' + esc(tkFileKey(s.id, op, d.id)) + '|' + i + '">' + esc(x.label || 'Скан') + '</button>'; }).join(' ') :
@@ -275,7 +273,7 @@ function viewHome() {
   '<a class="tile alt" href="#blanky"><span class="ico">🖨</span><span>Бланки для друку</span><small>' + FORMS.length + ' бланків</small></a>' +
   (typeof CARDS !== 'undefined' ? '<a class="tile alt" href="p/"><span class="ico">🐟</span><span>Картки риби</span><small>' + CARDS.length + ' описів продукції</small></a>' : '') +
   (typeof YAKIST !== 'undefined' ? '<a class="tile alt" href="yakist/"><span class="ico">📄</span><span>Документи про якість</span><small>' + YAKIST.n + ' документів постачальників</small></a>' : '') +
-  '<a class="tile alt" href="#dokumenty-tochky"><span class="ico">🗂</span><span>Документи точки</span><small>РРО: посвідчення, опломбування</small></a>' +
+  '<a class="tile alt" href="#dokumenty-tochky"><span class="ico">🗂</span><span>Документи точки</span><small>РРО, опломбування, реєстрація</small></a>' +
   '<a class="tile alt" href="#yak"><span class="ico">ℹ️</span><span>Як користуватися</span><small>і QR-наклейки</small></a></div>';
   main.innerHTML = h;
 }
