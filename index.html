@@ -3790,6 +3790,7 @@ function route() {
   if (h === 'yak') return viewHelp();
   if (h === 'qr') return viewQR();
   if (h === 'dokumenty-tochky') return tkView();
+  if (/^tk:/.test(h)) { var ref = decodeURIComponent(h.slice(3)); if (tkKeys[ref.split('|')[0]]) return tkOpen(ref); location.replace('#dokumenty-tochky'); return; }
   if (/^q-/.test(h)) { var q = ALLQ.filter(function (x) { return 'q-' + x.id === h; })[0]; if (q) return viewQuestion(q); }
   var s = DATA.sections.filter(function (x) { return x.id === h; })[0]; if (s) return viewSection(s);
   viewHome();
@@ -3798,7 +3799,7 @@ function route() {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-print]');
   if (b) { e.preventDefault(); printForm(b.getAttribute('data-print')); return; }
-  var t = e.target.closest('[data-tk]'); if (t) { e.preventDefault(); tkOpen(t.getAttribute('data-tk')); return; }
+  var t = e.target.closest('[data-tk]'); if (t) { e.preventDefault(); location.hash = 'tk:' + encodeURIComponent(t.getAttribute('data-tk')); return; }
   if (e.target.id === 'tk-open') { e.preventDefault(); tkUnlock(); return; }
   if (e.target.id === 'modal') hideModal();
 });
