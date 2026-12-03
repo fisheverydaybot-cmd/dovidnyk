@@ -8,7 +8,7 @@
 #     оператор: tov | fop
 #     документ: rro-posv | oplomb | koro | rk
 #     підпис (необовʼязково): текст на кнопці, напр. «Каса 1»; «_» = пробіл
-import json, os, sys, base64, hashlib, re
+import json, os, sys, base64, hashlib, re, subprocess, tempfile, glob
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ITER = 150000
@@ -44,12 +44,23 @@ for name in sorted(os.listdir(src)):
     if not m or ext not in TYPES: print('пропущено:', name); continue
     shop, op, doc, label = m.groups()
     assert shop in keys, f'немає коду для {shop}'; assert op in OPS[shop], name; assert doc in DOCS, name
-    iv = os.urandom(12)
-    ct = AESGCM(keys[shop]).encrypt(iv, open(os.path.join(src, name), 'rb').read(), None)
-    fn = hashlib.sha256(os.urandom(16)).hexdigest()[:16] + '.bin'
-    open(os.path.join(out, fn), 'wb').write(iv + ct)
+    # PDF → сторінки JPEG (у телефоні картинка відкривається надійніше, ніж PDF): pdftoppm + pillow
+    path = os.path.join(src, name)
+    if ext == '.pdf':
+        tmp = tempfile.mkdtemp()
+        subprocess.run(['pdftoppm', '-r', '150', '-jpeg', '-jpegopt', 'quality=80', path, os.path.join(tmp, 'p')], check=True)
+        pages = [open(x, 'rb').read() for x in sorted(glob.glob(os.path.join(tmp, 'p*.jpg')))]
+        typ = 'image/jpeg'
+    else:
+        pages = [open(path, 'rb').read()]; typ = TYPES[ext]
+    fs = []
+    for pg in pages:
+        iv = os.urandom(12)
+        fn = hashlib.sha256(os.urandom(16)).hexdigest()[:16] + '.bin'
+        open(os.path.join(out, fn), 'wb').write(iv + AESGCM(keys[shop]).encrypt(iv, pg, None))
+        fs.append('tochky/d/' + fn)
     k = f'{shop}|{OPS[shop][op]}|{doc}'
-    data['files'].setdefault(k, []).append({'f': 'tochky/d/' + fn, 'type': TYPES[ext], 'label': (label or 'Скан').replace('_', ' ')})
+    data['files'].setdefault(k, []).append({'pages': fs, 'type': typ, 'label': (label or 'Скан').replace('_', ' ')})
     n += 1
 json.dump(data, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tochky.json'), 'w'), ensure_ascii=False)
 print('зашифровано сканів:', n)

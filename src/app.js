@@ -196,8 +196,8 @@ function shopPicker() {
 var TDOCS = [
   { id: 'rro-posv', title: 'Реєстраційне посвідчення РРО', keep: 'Оригінал або паперова копія', why: 'Порядок № 547, розд. III п. 4' },
   { id: 'oplomb', title: 'Остання довідка про опломбування РРО', keep: 'Оригінал (так вимагає ГУ ДПС у Полтавській обл.)', why: 'Порядок № 547, розд. III п. 4' },
-  { id: 'koro', title: 'Книга обліку розрахункових операцій (КОРО)', keep: 'Тільки оригінал, записи за кожну зміну', why: 'Скан — титульна сторінка з номером реєстрації' },
-  { id: 'rk', title: 'Розрахункова книжка', keep: 'Тільки оригінал', why: 'Скан — титульна сторінка з номером реєстрації' },
+  { id: 'koro', title: 'Книга обліку розрахункових операцій (КОРО)', keep: 'Оригінал, записи за кожну зміну — якщо КОРО зареєстрована на цей РРО', why: 'Чи є КОРО, видно внизу реєстраційного посвідчення' },
+  { id: 'rk', title: 'Розрахункова книжка', keep: 'Оригінал — якщо зареєстрована разом з КОРО', why: 'Без КОРО при поломці каси або без світла не продаємо' },
   { id: 'z', title: 'Z-звіти за кожен день', keep: 'Паперові чеки до передачі в бухгалтерію', why: '', noscan: true }
 ];
 var TK = typeof TOCHKY !== 'undefined' ? TOCHKY : { shops: {}, files: {} };
@@ -246,14 +246,20 @@ function tkUnlock() {
 function tkOpen(ref) {
   var p = ref.split('|'), i = +p.pop(), k = p.join('|'), x = (TK.files[k] || [])[i], key = tkKeys[p[0]];
   if (!x || !key) return;
-  var w = isMobile ? null : window.open('', '_blank');
-  fetch(x.f).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
-    var u = new Uint8Array(buf);
-    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12));
-  }).then(function (plain) {
-    var url = URL.createObjectURL(new Blob([plain], { type: x.type }));
-    if (w) w.location = url; else location.href = url;
-  }).catch(function () { if (w) w.close(); alert('Не вдалося відкрити скан. Перевірте інтернет і спробуйте ще раз.'); });
+  var d = TDOCS.filter(function (t) { return t.id === p[2]; })[0];
+  main.innerHTML = '<a class="back" href="#dokumenty-tochky">← Документи точки</a><h2>' + esc(d ? d.title : 'Скан') + '</h2><p class="sub">' + esc(p[1]) + ' · ' + esc(x.label) + '</p>' +
+    '<p class="warn">Це копія для довідки. Паперовий документ має лежати в папці біля каси.</p><div id="tk-pages"><p class="sub">Відкриваю…</p></div>';
+  window.scrollTo(0, 0);
+  Promise.all(x.pages.map(function (f) {
+    return fetch(f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+      var u = new Uint8Array(buf);
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12));
+    });
+  })).then(function (pl) {
+    $('#tk-pages').innerHTML = pl.map(function (b, n) {
+      return '<img alt="Сторінка ' + (n + 1) + '" style="width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff" src="' + URL.createObjectURL(new Blob([b], { type: x.type })) + '">';
+    }).join('');
+  }).catch(function () { $('#tk-pages').innerHTML = '<p class="warn">Не вдалося відкрити скан. Перевірте інтернет і спробуйте ще раз.</p>'; });
 }
 
 // ---------- Подання ----------
