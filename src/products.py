@@ -1128,7 +1128,7 @@ PRODUCTS += [
         _S_MOR + ' Нарізати шайбами і смажити або запікати; фарш для котлет, юшка.',
         prod_cap='Хек філе «ковбаса» морожене в нашому магазині. Фото: Риба Щодня'),
     _sv('tovstolob-okhol', 'Товстолоб охолоджений стейк', 'tovstolob', 'Охолоджена риба: свіжа, не заморожена, стейки (шматки поперек тушки) зі шкірою.',
-        'Україна, Полтавська область; річкова риба.', 'Товстолоб.', (19, 2, 0, 94),
+        'Україна, Харківська область (ТОВ «Санпоінт Україна», м. Слобожанське); прісноводна риба, привезена живою.', 'Товстолоб.', (19, 2, 0, 94),
         'Потребує теплової обробки. Смажити стейками, запікати, тушкувати, варити юшку.', method=_M_OKH,
         prod_cap='Товстолоб охолоджений стейк у нашому магазині. Фото: Риба Щодня'),
 ]
@@ -1177,6 +1177,7 @@ _BATCH = {
     'losos-okhol': ('див. документ', 'Норвегія', '18.11.2026', '17 діб при 0…+2 °C'),
     'forel-okhol': ('див. документ', 'Норвегія', '17–18.11.2026', '17 діб при 0…+2 °C'),
     'som-klariievyi-okhol': ('ТОВ «Юніверсал Фіш Компані»', 'Україна', '17.11.2026', 'до 27.11.2026 при 0…+5 °C'),
+    'tovstolob-okhol': ('ТОВ «Санпоінт Україна», м. Слобожанське, Харківська обл.', 'Україна', '02.12.2026', '48 год (осінь–зима), 24 год (весна–літо)'),
 }
 for _p_ in PRODUCTS:
     if _p_['id'] == 'krevetka-svizh':
@@ -1205,7 +1206,7 @@ _DOC = {
     'ikra-kety-svizh': ['ikra-kety'], 'ikra-moivy-svizh': ['ikra-moivy'], 'ikra-foreli-svizh': ['ikra-foreli-norven'],
     'burhery-svizh': ['burhery-palychky'], 'vakame-svizh': ['vakame'], 'dorado-okhol': ['dorada-okhol'],
     'lavrak-okhol': ['lavrak-okhol'], 'losos-okhol': ['losos-okhol'], 'forel-okhol': ['forel-okhol'],
-    'som-klariievyi-okhol': ['som-klariievyi-okhol'],
+    'som-klariievyi-okhol': ['som-klariievyi-okhol'], 'tovstolob-okhol': ['tovstolob-sanpoint'],
 }
 for _p_ in PRODUCTS:
     if _p_['id'] in _DOC:
