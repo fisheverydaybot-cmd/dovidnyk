@@ -74,6 +74,13 @@ SYR_CAP = {'losos-file': 'Лосось охолоджений, стейк — с
            'midii-hk': 'Мідії очищені свіжоморожені — сировина для мідій гарячого копчення. Фото: Риба Щодня',
            'barabulka-khk': 'Барабулька ціла свіжоморожена (Сенегал) — сировина для барабульки холодного копчення. Фото: Риба Щодня'}
 
+def _pp_md5(pid):
+    for ext in ('jpg', 'jpeg', 'png', 'webp'):
+        fn = f'{out}/p/img/prod/{pid}.{ext}'
+        if os.path.exists(fn):
+            return hashlib.md5(open(fn, 'rb').read()).hexdigest()
+    return None
+
 def photo(fk, pid=None):
     # фото сировини: покладіть p/img/<ключ риби>.jpg (ключі — FISH у products.py), підпис/автор — FISH[fk]['photo']
     cands = ([(f'syr/{pid}', SYR_CAP.get(pid))] if pid else []) + [(fk, None)]
@@ -82,7 +89,10 @@ def photo(fk, pid=None):
             fn = f'{out}/p/img/{name}.{ext}'
             if os.path.exists(fn):
                 cap = cap or FISH[fk].get('photo', FISH[fk]['name'] + ' — сировина')
-                v = hashlib.md5(open(fn, 'rb').read()).hexdigest()[:8]  # щоб браузер не показував старе фото з кешу
+                h = hashlib.md5(open(fn, 'rb').read()).hexdigest()
+                if pid and h == _pp_md5(pid):
+                    return ''  # те саме фото вже стоїть угорі як фото товару
+                v = h[:8]  # щоб браузер не показував старе фото з кешу
                 return f'<figure class="ph"><img src="../img/{name}.{ext}?v={v}" alt="{e(FISH[fk]["name"])}" loading="lazy"><figcaption>{e(cap)}</figcaption></figure>'
     return ''
 
