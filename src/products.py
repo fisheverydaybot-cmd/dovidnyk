@@ -1162,7 +1162,7 @@ _BATCH = {
     'tyliapiia-file-svizh': ('Maoming Haiyi Foods Co.', 'Китай', '05.2026', '24 місяці'),
     'yeskolar-file-svizh': ('PT Awindo International', 'Індонезія', '08.2026', '24 місяці'),
     'marlin-svizh': ('PT Awindo International', 'Індонезія', '08.2026', '24 місяці'),
-    'khek-svizh': ('Freiremar S.A. (Гран-Канарія)', 'Іспанія', '05.07.2026', '24 місяці'),
+    'khek-svizh': ('Freiremar S.A. (Гран-Канарія)', 'Іспанія', '03–08.2026', '24 місяці'),
     'losos-shmatky-svizh': ('Lerøy Seafood AS', 'Норвегія', '09–10.2026', '18 місяців'),
     'losos-farsh-svizh': ('UAB «Vičiūnai ir partneriai», UAB «Frigolita»', 'Литва', '01–05.2026', '12 місяців'),
     'kalmar-tuby-svizh': ('Rongcheng Guangyi Aquatic Products Co.', 'Китай', '05.2026', '24 місяці'),
@@ -1170,14 +1170,15 @@ _BATCH = {
     'morskyi-kokteil-svizh': ('Zhoushan Haixian Biological Food Technology Co.', 'Китай', '08.2026', '24 місяці'),
     'ikra-kety-svizh': ('Alaska General Seafoods', 'США (Аляска)', '07.2026', '24 місяці'),
     'ikra-moivy-svizh': ('Síldarvinnslan hf', 'Ісландія', '03.2026', '60 місяців'),
-    'ikra-foreli-svizh': ('ТОВ «Юніверсал Фіш Компані»', 'Україна', '16.11.2026', 'до 10.11.2027'),
+    'ikra-foreli-svizh': ('ТОВ «Юніверсал Фіш Компані»', 'Україна', '12.10–16.11.2026', 'до 06.10–10.11.2027'),
     'burhery-svizh': ('ТОВ «Юніверсал Фіш Компані»', 'Україна', 'бургери 30.03.2026, палички 10.11.2026', '360 діб'),
     'vakame-svizh': ('Dalian Gaishi Food Co.', 'Китай', '13.07.2026', '24 місяці'),
-    'dorado-okhol': ('Kılıç Gıda', 'Туреччина', '19.11.2026', '15 діб при 0…+4 °C'),
-    'lavrak-okhol': ('Kılıç Gıda', 'Туреччина', 'див. документ', 'дні — на етикетці'),
-    'losos-okhol': ('див. документ', 'Норвегія', '18.11.2026', '17 діб при 0…+2 °C'),
-    'forel-okhol': ('див. документ', 'Норвегія', '17–18.11.2026', '17 діб при 0…+2 °C'),
-    'som-klariievyi-okhol': ('ТОВ «Юніверсал Фіш Компані»', 'Україна', '17.11.2026', 'до 27.11.2026 при 0…+5 °C'),
+    'dorado-okhol': ('Kılıç Gıda', 'Туреччина', '26.11.2026', '15 діб при 0…+4 °C'),
+    'lavrak-okhol': ('Kılıç Gıda', 'Туреччина', '26.11.2026', '15 діб при 0…+4 °C'),
+    'losos-okhol': ('Nova Sea AS, Norwegian Seafood AS', 'Норвегія', '23–25.11.2026', '16 діб при 0…+2 °C'),
+    'forel-okhol': ('Ice Seafood AS, Lerøy Seafood (Норвегія); AquaPri (Данія)', 'Норвегія, Данія', '24–27.11.2026', '14–16 діб при 0…+2 °C'),
+    'som-klariievyi-okhol': ('ТОВ «Юніверсал Фіш Компані»', 'Україна', '01.12.2026', 'до 11.12.2026 при 0…+5 °C'),
+    'midii-svizh': ('Inmuebles Cataluña Ltda.; постачальник Norven-Scandinavia OÜ', 'Чилі', '01.2026', '24 місяці'),
     'tovstolob-okhol': ('ТОВ «Санпоінт Україна», м. Слобожанське, Харківська обл.', 'Україна', '02.12.2026', '48 год (осінь–зима), 24 год (весна–літо)'),
 }
 for _p_ in PRODUCTS:
@@ -1202,12 +1203,12 @@ _DOC = {
     'chekhon-svizh': ['chekhon'], 'moiva-svizh': ['moiva-oseledets-file'], 'oseledets-file-svizh': ['oseledets-file', 'moiva-oseledets-file'],
     'oseledets-matie-svizh': ['oseledets-matie'], 'pangasius-file-svizh': ['pangasius-file'], 'saira-svizh': ['saira'],
     'tyliapiia-file-svizh': ['telapiia-file'], 'yeskolar-file-svizh': ['tunets-yeskolar-file'], 'marlin-svizh': ['tunets-yeskolar-file'],
-    'khek-svizh': ['khek'], 'losos-shmatky-svizh': ['losos-shmatky-stripsy-khrebty'], 'losos-farsh-svizh': ['losos-farsh'],
+    'khek-svizh': ['khek-freiremar', 'khek'], 'losos-shmatky-svizh': ['losos-shmatky-stripsy-khrebty'], 'losos-farsh-svizh': ['losos-farsh'],
     'kalmar-tuby-svizh': ['kalmar-tuby'], 'krevetka-svizh': ['krevetka'], 'morskyi-kokteil-svizh': ['morskyi-kokteil'],
-    'ikra-kety-svizh': ['ikra-kety'], 'ikra-moivy-svizh': ['ikra-moivy'], 'ikra-foreli-svizh': ['ikra-foreli-norven'],
-    'burhery-svizh': ['burhery-palychky'], 'vakame-svizh': ['vakame'], 'dorado-okhol': ['dorada-okhol'],
-    'lavrak-okhol': ['lavrak-okhol'], 'losos-okhol': ['losos-okhol'], 'forel-okhol': ['forel-okhol'],
-    'som-klariievyi-okhol': ['som-klariievyi-okhol'], 'tovstolob-okhol': ['tovstolob-sanpoint'],
+    'ikra-kety-svizh': ['ikra-kety'], 'ikra-moivy-svizh': ['ikra-moivy'], 'ikra-foreli-svizh': ['yfk-ikra-norven', 'ikra-foreli-norven'], 'midii-svizh': ['midii-chili'],
+    'burhery-svizh': ['burhery-palychky'], 'vakame-svizh': ['vakame'], 'dorado-okhol': ['dorada-lavrak-kilic-1126', 'dorada-okhol'],
+    'lavrak-okhol': ['dorada-lavrak-kilic-1126', 'lavrak-okhol'], 'losos-okhol': ['losos-forel-okhol-1125', 'losos-okhol'], 'forel-okhol': ['losos-forel-okhol-1125', 'forel-okhol'],
+    'som-klariievyi-okhol': ['yfk-dekl-1208', 'som-klariievyi-okhol'], 'tovstolob-okhol': ['tovstolob-sanpoint'],
 }
 for _p_ in PRODUCTS:
     if _p_['id'] in _DOC:
@@ -1255,6 +1256,9 @@ for _p_ in PRODUCTS:
 _MORE = {
     'pangasius-file-svizh': [(['pangasius-navico'], 'Nam Viet Corporation (NAVICO); через ТОВ «Комбінат-Черкаси»', 'Вʼєтнам', '06.04.2026', 'до 06.04.2028')],
     'losos-farsh-svizh': [(['losos-grandluka'], 'UAB «Vičiūnai ir partneriai», UAB «Frigolita»; постачальник UAB «Grandluka»', 'Литва', '01–05.2026', '12 місяців')],
+    'khek-svizh': [(['khek-pacific'], 'Newport LLC, Warrenton LLC; постачальник Pacific Seafood (хек тихоокеанський, MSC)', 'США', '07.2025', '24 місяці')],
+    'krevetka-svizh': [(['krevetka-vannamei-santa-priscila'], 'Industrial Pesquera Santa Priscila S.A.; постачальник Norven-Scandinavia OÜ', 'Еквадор', '07–09.2026', '24 місяці')],
+    'ikra-kety-svizh': [(['yfk-ikra-norven'], 'ТОВ «Юніверсал Фіш Компані», ТМ «Norven», 500 г; партія L1194009', 'Україна', '09.11.2026', 'до 03.11.2027')],
     'losos-shmatky-svizh': [(['losos-fram'], '1814salmon AS; експортер Fram Seafood AS', 'Норвегія', '26.02–23.06.2026', '2 роки')],
 }
 for _p_ in PRODUCTS:
