@@ -13,7 +13,7 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 BASE = 'https://fisheverydaybot-cmd.github.io/dovidnyk/p/'
 W, H, K = 458, 328, 4          # точки Zebra 203 dpi (57,3×41 мм); K — збільшення для PDF
 F = {b: f'/usr/share/fonts/truetype/crosextra/Carlito-{"Bold" if b else "Regular"}.ttf' for b in (0, 1)}
-ITEMS = [p for p in m.PRODUCTS if p['id'].endswith(('-svizh', '-okhol'))]  # свіжоморожена і охолоджена продукція постачальників
+ITEMS = [p for p in m.PRODUCTS if p['id'].endswith(('-svizh', '-okhol', '-snek'))]  # свіжоморожена і охолоджена продукція постачальників
 
 def wrap(dr, text, f, width):
     lines, cur = [], ''
