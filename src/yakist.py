@@ -57,7 +57,7 @@ DOCS = [
     {'id': 'kalmar-tuby', 'title': 'Кальмар туби с/м', 'group': 'more'},
     {'id': 'krevetka', 'title': 'Креветка сира ціла с/м', 'group': 'more'},
     {'id': 'morskyi-kokteil', 'title': 'Морський коктейль', 'group': 'more'},
-    {'id': 'ikra-kety', 'title': 'Ікра кети', 'group': 'ikra'},
+    {'id': 'ikra-kety', 'title': 'Ікра кети с/м — Alaska General Seafoods, імпортер ТОВ «Альбакор» (не Norven)', 'group': 'ikra'},
     {'id': 'ikra-moivy', 'title': 'Ікра мойви с/м', 'group': 'ikra'},
     {'id': 'ikra-foreli-norven', 'title': 'Ікра форелі Norven', 'group': 'ikra'},
     {'id': 'burhery-palychky', 'title': 'Бургери, палички рибні с/м', 'group': 'inshe'},
