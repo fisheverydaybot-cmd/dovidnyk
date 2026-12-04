@@ -383,6 +383,7 @@ FISH.update({
         'family': 'Спарові (Sparidae)',
         'habitat': 'Середземне море і Східна Атлантика. Більшість дорадо в продажу вирощують на морських фермах Туреччини, Греції, Іспанії.',
         'value': 'Повноцінний білок, омега-3 жирні кислоти, селен, фосфор, вітаміни групи B.',
+        'photo': 'Дорадо охолоджена — сировина. Фото: Риба Щодня',
     },
     'zherekh': {
         'name': 'Жерех', 'latin': 'Leuciscus aspius',
@@ -533,6 +534,7 @@ FISH.update({
         'family': 'Моронові (Moronidae)',
         'habitat': 'Середземне і Чорне моря, східна Атлантика. Більшість лаврака в продажу вирощена на морських фермах Греції і Туреччини.',
         'value': 'Ніжне біле м’ясо, мало жиру; білок, омега-3, фосфор, селен.',
+        'photo': 'Лаврак (сибас) охолоджений — сировина. Фото: Риба Щодня',
     },
     'lyn': {
         'name': 'Лин', 'latin': 'Tinca tinca',
@@ -1058,6 +1060,16 @@ PRODUCTS += [
         'Китай (переробка).', 'Кальмар.', (18, 2.2, 2, 100),
         _S_MOR + ' Насічка розкривається при нагріванні — шматочки стають «квіточками». Смажити 2–3 хвилини на сильному вогні, для салатів, пасти, вока.',
         prod_cap='Кальмар «зірочки» свіжоморожений у нашому магазині. Фото: Риба Щодня'),
+    _sv('omar-svizh', 'Омар (лобстер) варено-морожений: цілий і хвости', 'omar', 'Варено-морожені морепродукти: омар цілий у панцирі і хвости омара.',
+        'Канада, Північно-Західна Атлантика (FAO 21); виробник Barry Group Inc.', 'Омар.', (19, 1, 0, 90),
+        'Вже зварений: розморозити в холодильнику і прогріти 3–5 хвилин (на пару, на грилі, у вершковому соусі) або подати холодним. Мʼясо — в хвості й клешнях.',
+        method='Омара варять одразу після вилову і швидко заморожують. Зберігання — не вище −18 °C.'),
+    _sv('skumbriya-tsila-svizh', 'Скумбрія атлантична ціла свіжоморожена', 'skumbriya', 'Свіжоморожена риба: морська, жирна, ціла (нерозібрана).',
+        'Ісландія і Шотландія, Північно-Східна Атлантика (FAO 27).', 'Скумбрія.', (18, 13.2, 0, 191),
+        _S_MOR + ' Випатрати; запікати цілою, смажити, солити чи коптити вдома.'),
+    _sv('khek-file-svizh', 'Хек філе без шкіри свіжоморожене', 'khek', 'Свіжоморожена риба: морська, нежирна, філе без шкіри.',
+        'Аргентина, Південно-Західна Атлантика (FAO 41).', 'Хек.', (16.6, 2.2, 0, 86),
+        _S_MOR + ' Смажити в клярі чи паніровці, запікати, тушкувати, рибні котлети.'),
     _sv('zhovtokhvist-svizh', 'Жовтохвіст тунцевий цілий свіжоморожений', 'zhovtokhvist', 'Свіжоморожена риба: морська, ціла (нерозібрана).',
         'Постачальник і країна — за документом партії (уточнюється).', 'Жовтохвіст.', (21, 7, 0, 146),
         _S_MOR + ' Почистити і випатрати. Щільне мʼясо: стейки на грилі чи сковороді, запікати, для тартару і суші — лише після глибокого заморожування.',
@@ -1135,7 +1147,7 @@ PRODUCTS += [
         method='Шматочки лосося солять, коптять, формують у вигляді ковбаси в оболонці і заморожують. Зберігання — не вище −18 °C.',
         prod_cap='Ковбаса лососева копчена морожена в нашому магазині. Фото: Риба Щодня'),
     _sv('khek-kovbasa-svizh', 'Хек філе «ковбаса» морожене', 'khek', 'Морожена риба: філе хека, сформоване у вигляді ковбаси (рулету), у харчовій плівці.',
-        'Хек — морська нежирна риба. Країна і виробник — на етикетці постачальника.', 'Філе хека.', (16.6, 2.2, 0, 86),
+        'Аргентина, Південно-Західна Атлантика (FAO 41); виробник Nietos de Antonio Baldino S.A.', 'Філе хека.', (16.6, 2.2, 0, 86),
         _S_MOR + ' Нарізати шайбами і смажити або запікати; фарш для котлет, юшка.',
         prod_cap='Хек філе «ковбаса» морожене в нашому магазині. Фото: Риба Щодня'),
     _sv('tovstolob-okhol', 'Товстолоб охолоджений стейк', 'tovstolob', 'Охолоджена риба: свіжа, не заморожена, стейки (шматки поперек тушки) зі шкірою.',
@@ -1184,6 +1196,7 @@ PRODUCTS += [
 FISH.update({'putasu-pivd': {'name': 'Путасу південна', 'latin': 'Micromesistius australis', 'family': 'Тріскові (Gadidae)', 'habitat': 'Холодні води південної півкулі: Нова Зеландія, Патагонія, Фолклендські острови.', 'value': 'Нежирне біле мʼясо: білок, йод, фосфор, вітамін B12.'},
  'peierei': {'name': 'Корюшка аргентинська (пехерей)', 'latin': 'Odontesthes bonariensis', 'family': 'Атеринопсові (Atherinopsidae)', 'habitat': 'Озера, річки й лимани Аргентини, Уругваю і Бразилії. Схожа на корюшку, тому в торгівлі так і зветься.', 'value': 'Білок, фосфор, кальцій, вітаміни групи B.'},
  'akula-pryvyd': {'name': 'Темна акула-привид (химера)', 'latin': 'Hydrolagus novaezealandiae', 'family': 'Химерові (Chimaeridae)', 'habitat': 'Глибини 25–950 м біля берегів Нової Зеландії. Родичка акул і скатів, хрящова риба без луски.', 'value': 'Нежирне біле мʼясо: білок, фосфор, селен.'},
+ 'omar': {'name': 'Омар американський (лобстер)', 'latin': 'Homarus americanus', 'family': 'Омарові (Nephropidae), ракоподібні', 'habitat': 'Холодні прибережні води Північно-Західної Атлантики: Канада і північний схід США (FAO 21). Ловлять пастками.', 'value': 'Ніжне мʼясо: багато білка, мало жиру; цинк, селен, мідь, вітамін B12.', 'kind': 'Ракоподібне', 'about': 'Про омара', 'allergen': 'ракоподібних (омар)'},
  'zhovtokhvist': {'name': 'Жовтохвіст (серіола)', 'latin': 'Seriola', 'family': 'Ставридові (Carangidae)', 'habitat': 'Теплі і помірні води Тихого та Атлантичного океанів. Швидкий хижак відкритого моря, родич ставриди; через схоже щільне мʼясо в торгівлі його часто називають «тунцевим».', 'value': 'Жирне щільне мʼясо: повноцінний білок, омега-3 жирні кислоти, вітаміни D і B12, селен.'},
  'krevetka-pivnichna': {'name': 'Креветка північна', 'latin': 'Pandalus borealis', 'family': 'Пандалові (Pandalidae)', 'habitat': 'Холодні води Північної Атлантики і Арктики: Канада, Гренландія, Норвегія; глибини 20–1300 м.', 'value': 'Білок, йод, селен, вітамін B12, омега-3; мало жиру.'}})
 FISH.update({'stavryda-chil': {'name': 'Ставрида чилійська (перуанська)', 'latin': 'Trachurus murphyi', 'family': 'Ставридові (Carangidae)',
@@ -1210,6 +1223,10 @@ _BATCH = {
     'nototeniia-svizh': ('судно Playa de Tambo; постачальник Congelados Corbela', 'Іспанія', '25.02–15.05.2026', '24 місяці'),
     'barabulka-svizh': ('судно Amine (Soperka); постачальник Congelados Corbela, Іспанія', 'Сенегал', '10.06–07.07.2026', '24 місяці'),
     'king-klip-svizh': ('судно Amaltal Explorer; постачальник Congelados Corbela, Іспанія', 'Нова Зеландія', 'див. документ', '24 місяці'),
+    'omar-svizh': ('Barry Group Inc. (Allen’s Fisheries); імпортер ТОВ «Альбакор»', 'Канада', '06–07.2026', '24 місяці'),
+    'skumbriya-tsila-svizh': ('Eskja hf; імпортер ТОВ «Альбакор»', 'Ісландія', '08–09.2026', '24 місяці'),
+    'khek-file-svizh': ('Pedro Moscuzza e Hijos S.A.; імпортер ТОВ «Альбакор»', 'Аргентина', '05.2026', '24 місяці'),
+    'khek-kovbasa-svizh': ('Nietos de Antonio Baldino S.A.; імпортер ТОВ «Альбакор»', 'Аргентина', '05.2026', '24 місяці'),
     'kyzhuch-svizh': ('Salmoprocesos S.A.', 'Чилі', '08.2026', '24 місяці'),
     'kambala-bg-svizh': ('Reyktal AS (Естонія), UAB «Marlinas» (Литва); America’s Finest (США)', 'Естонія, Литва, США', '05.2025–09.2026', '24 місяці'),
     'bychok-svizh': ('SIA «Varita»; «Baltijas Zivsaimnieku Apvienība»', 'Латвія', '05–06.2026', '12 місяців'),
@@ -1226,7 +1243,7 @@ _BATCH = {
     'losos-shmatky-svizh': ('Lerøy Seafood AS', 'Норвегія', '09–10.2026', '18 місяців'),
     'losos-farsh-svizh': ('UAB «Vičiūnai ir partneriai», UAB «Frigolita»', 'Литва', '01–05.2026', '12 місяців'),
     'kalmar-tuby-svizh': ('Rongcheng Guangyi Aquatic Products Co.', 'Китай', '05.2026', '24 місяці'),
-    'krevetka-svizh': ('Cepromar S.A.', 'Еквадор', '08.2026', '24 місяці'),
+    'krevetka-svizh': ('Cepromar S.A.', 'Еквадор', '08–09.2026', '24 місяці'),
     'morskyi-kokteil-svizh': ('Zhoushan Haixian Biological Food Technology Co.', 'Китай', '08.2026', '24 місяці'),
     'ikra-kety-svizh': ('ТОВ «Юніверсал Фіш Компані», ТМ «Norven»; партія L1194009 (500 г)', 'Україна', '09.11.2026', 'до 03.11.2027'),
     'ikra-moivy-svizh': ('Síldarvinnslan hf', 'Ісландія', '03.2026', '60 місяців'),
@@ -1260,6 +1277,10 @@ for _p_ in PRODUCTS:
         _p_['prod_cap'] = 'Салат вакаме з кунжутом морожений у вакуумній упаковці, у нашому магазині. Фото: Риба Щодня'
     if _p_['id'] == 'akula-pryvyd-svizh':
         _p_['prod_cap'] = 'Акула-привид («зайчик») свіжоморожена у нашому магазині. Фото: Риба Щодня'
+    if _p_['id'] == 'lavrak-okhol':
+        _p_['prod_cap'] = 'Лаврак (сибас) охолоджений у нашому магазині. Фото: Риба Щодня'
+    if _p_['id'] == 'dorado-okhol':
+        _p_['prod_cap'] = 'Дорадо охолоджена в нашому магазині. Фото: Риба Щодня'
     if _p_['id'] == 'kambala-khk':
         _p_['prod_cap'] = 'Камбала холодного копчення власного виробництва на вітрині нашого магазину. Фото: Риба Щодня'
     if _p_['id'] in _BATCH:
@@ -1275,12 +1296,13 @@ _DOC = {
     'lyashch-svizh': ['lyashch-cherkasy'], 'stavryda-svizh': ['stavryda-camanchaca'],
     'brotola-svizh': ['brotola-nototeniia-barabulka-king-klip'], 'nototeniia-svizh': ['brotola-nototeniia-barabulka-king-klip'],
     'barabulka-svizh': ['brotola-nototeniia-barabulka-king-klip'], 'king-klip-svizh': ['brotola-nototeniia-barabulka-king-klip'],
+    'omar-svizh': ['alb-omar-barry'], 'skumbriya-tsila-svizh': ['alb-skumbriya-eskja'], 'khek-file-svizh': ['alb-khek-kingklip-moscuzza'], 'khek-kovbasa-svizh': ['alb-khek-kovbasa-baldino'],
     'kyzhuch-svizh': ['kyzhuch'], 'kambala-bg-svizh': ['kambala-bg'], 'bychok-svizh': ['bychok-14', 'bychok-18'],
     'chekhon-svizh': ['chekhon'], 'moiva-svizh': ['moiva-oseledets-file'], 'oseledets-file-svizh': ['oseledets-file', 'moiva-oseledets-file'],
     'oseledets-matie-svizh': ['oseledets-matie'], 'pangasius-file-svizh': ['pangasius-file'], 'saira-svizh': ['saira'],
     'tyliapiia-file-svizh': ['telapiia-file'], 'yeskolar-file-svizh': ['tunets-yeskolar-file'], 'marlin-svizh': ['tunets-yeskolar-file'],
     'khek-svizh': ['khek-freiremar', 'khek'], 'losos-shmatky-svizh': ['losos-shmatky-stripsy-khrebty'], 'losos-farsh-svizh': ['losos-farsh'],
-    'kalmar-tuby-svizh': ['kalmar-tuby'], 'krevetka-svizh': ['krevetka'], 'morskyi-kokteil-svizh': ['morskyi-kokteil'],
+    'kalmar-tuby-svizh': ['kalmar-tuby', 'alb-kalmar-rongcheng-2025'], 'krevetka-svizh': ['krevetka', 'alb-krevetka-cepromar-11'], 'morskyi-kokteil-svizh': ['morskyi-kokteil'],
     'ikra-kety-svizh': ['yfk-ikra-norven'], 'ikra-moivy-svizh': ['ikra-moivy'], 'ikra-foreli-svizh': ['yfk-ikra-norven', 'ikra-foreli-norven'], 'midii-svizh': ['midii-chili'],
     'burhery-svizh': ['burhery-palychky'], 'vakame-svizh': ['vakame'], 'dorado-okhol': ['dorada-lavrak-kilic-1126', 'dorada-okhol'],
     'lavrak-okhol': ['dorada-lavrak-kilic-1126', 'lavrak-okhol'], 'losos-okhol': ['losos-forel-okhol-1125', 'losos-okhol'], 'forel-okhol': ['losos-forel-okhol-1125', 'forel-okhol'],
@@ -1305,6 +1327,8 @@ _AREA = {
     'barabulka-svizh': 'Сх.-Центральна Атлантика (FAO 34)',
     'king-klip-svizh': 'Півд.-Західна Пацифіка (FAO 81)',
     'kyzhuch-svizh': _AQ,
+    'omar-svizh': 'Півн.-Західна Атлантика (FAO 21)', 'skumbriya-tsila-svizh': 'Півн.-Східна Атлантика (FAO 27)',
+    'khek-file-svizh': 'Півд.-Західна Атлантика (FAO 41)', 'khek-kovbasa-svizh': 'Півд.-Західна Атлантика (FAO 41)',
     'kambala-bg-svizh': 'Півн.-Сх. Атлантика (FAO 27); Пацифіка (FAO 67)',
     'bychok-svizh': 'Балтійське море (FAO 27)',
     'chekhon-svizh': 'Балтійське море (FAO 27)',
@@ -1332,13 +1356,23 @@ for _p_ in PRODUCTS:
 # Одна й та сама риба буває від різних постачальників (Валентина 02.12.2026): документи НЕ замінюємо, а додаємо поруч.
 # _MORE: додаткові партії до картки — (документи yakist, виробник/постачальник, країна, дата виробництва, термін).
 _MORE = {
+    'skumbriya-tsila-svizh': [(['alb-skumbriya-lunar'], 'Lunar Freezing & Cold Storage Co.', 'Шотландія, Велика Британія', '01.2026', '24 місяці')],
+    'stavryda-svizh': [(['alb-stavryda-marine-foods'], 'Marine Foods Ltd (судно L6271); імпортер ТОВ «Альбакор»', 'Нова Зеландія', '12.2025–01.2026', '24 місяці')],
+    'king-klip-svizh': [(['alb-khek-kingklip-moscuzza'], 'Pedro Moscuzza e Hijos S.A.; імпортер ТОВ «Альбакор»', 'Аргентина', '04.2026', '24 місяці')],
+    'midii-svizh': [(['alb-midii-ispaniia'], 'Mejillones Sabor de Mar S.L.; імпортер ТОВ «Альбакор»', 'Іспанія', '07.2026', '24 місяці'),
+                    (['alb-midii-landes'], 'Landes Mussels S.A.; імпортер ТОВ «Альбакор»', 'Чилі', '02–07.2025', '24 місяці')],
+    'tyliapiia-file-svizh': [(['alb-tyliapiia-huizhong'], 'Maoming Huizhong Aquatic Products Co.; імпортер ТОВ «Альбакор»', 'Китай', '08.2026', '24 місяці')],
     'morskyi-kokteil-svizh': [([], 'Rongcheng Guangyi Aquatic Products Co. (Шаньдун); імпортер ТОВ «Альбакор», партія 26070826003H', 'Китай', '08.07.2026', 'до 07.07.2028')],
-    'pangasius-file-svizh': [(['pangasius-navico'], 'Nam Viet Corporation (NAVICO); через ТОВ «Комбінат-Черкаси»', 'Вʼєтнам', '06.04.2026', 'до 06.04.2028')],
+    'pangasius-file-svizh': [(['pangasius-navico'], 'Nam Viet Corporation (NAVICO); через ТОВ «Комбінат-Черкаси»', 'Вʼєтнам', '06.04.2026', 'до 06.04.2028'),
+                             (['alb-pangasius-tran-han'], 'Tran Han Company Ltd; імпортер ТОВ «Альбакор»', 'Вʼєтнам', '08.2025', '24 місяці')],
     'losos-farsh-svizh': [(['losos-grandluka'], 'UAB «Vičiūnai ir partneriai», UAB «Frigolita»; постачальник UAB «Grandluka»', 'Литва', '01–05.2026', '12 місяців')],
     'oseledets-matie-svizh': [(['oseledets-bg-rozsil-fosnavaag'], 'Fosnavaag Pelagic AS (у розсолі, вакуум)', 'Норвегія', '06.2026', '24 місяці')],
-    'khek-svizh': [(['khek-pacific'], 'Newport LLC, Warrenton LLC; постачальник Pacific Seafood (хек тихоокеанський, MSC)', 'США', '07.2025', '24 місяці')],
+    'khek-svizh': [(['khek-pacific'], 'Newport LLC, Warrenton LLC; постачальник Pacific Seafood (хек тихоокеанський, MSC)', 'США', '07.2025', '24 місяці'),
+                   (['alb-khek-direcfish'], 'Pesqueras Gadimar S.L. (хек аргентинський); постачальник Direcfish S.L.; імпортер ТОВ «Альбакор»', 'Іспанія', '04–05.2025', '24 місяці')],
     'krevetka-svizh': [(['krevetka-vannamei-santa-priscila'], 'Industrial Pesquera Santa Priscila S.A.; постачальник Norven-Scandinavia OÜ', 'Еквадор', '07–09.2026', '24 місяці')],
-    'losos-shmatky-svizh': [(['losos-fram'], '1814salmon AS; експортер Fram Seafood AS', 'Норвегія', '26.02–23.06.2026', '2 роки')],
+    'losos-shmatky-svizh': [(['losos-fram'], '1814salmon AS; експортер Fram Seafood AS', 'Норвегія', '26.02–23.06.2026', '2 роки'),
+                            (['alb-forel-losos-leroy-1112'], 'Lerøy Seafood AS (черевця лосося 1–3 см); імпортер ТОВ «Альбакор»', 'Норвегія', '07–10.2026', '18 місяців'),
+                            (['alb-khrebty-seaborn'], 'INKA AS / Seaborn AS (хребти лосося); імпортер ТОВ «Альбакор»', 'Норвегія', '11.2025–01.2026', '18 місяців')],
 }
 for _p_ in PRODUCTS:
     if _p_.get('batch'):
