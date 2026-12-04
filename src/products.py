@@ -1016,8 +1016,8 @@ PRODUCTS += [
     _sv('oseledets-file-svizh', 'Оселедець філе свіжоморожене', 'oseledets', 'Свіжоморожена риба: морська, жирна, філе (з’єднані половинки).',
         'Ісландія, Північно-Східна Атлантика (FAO 27).', 'Оселедець.', (17.7, 11.4, 0, 173),
         _S_MOR + ' Солити чи мариновати вдома, смажити, запікати.'),
-    _sv('oseledets-matie-svizh', 'Оселедець матьє без голови свіжоморожений', 'oseledets', 'Свіжоморожена риба: молодий жирний оселедець («матьє»), без голови.',
-        'Шотландія, Велика Британія; Північно-Східна Атлантика (FAO 27).', 'Оселедець.', (16, 18, 0, 226),
+    _sv('oseledets-matie-svizh', 'Оселедець матіас (матьє) без голови свіжоморожений', 'oseledets', 'Свіжоморожена риба: молодий жирний оселедець матіас («матьє»), без голови; буває у розсолі у вакуумній упаковці, 6–9 шт/кг. Що таке матіас — у довіднику, розділ «Питання покупців».',
+        'Шотландія (Велика Британія), Норвегія; Північно-Східна Атлантика (FAO 27).', 'Оселедець.', (16, 18, 0, 226),
         _S_MOR + ' Найкраще для домашнього слабкого посолу: м’ясо ніжне і жирне.'),
     _sv('pangasius-file-svizh', 'Пангасіус філе свіжоморожене', 'pangasius', 'Свіжоморожена риба: філе без шкіри і кісток, 220+ г, у глазурі (15 %).',
         'Вʼєтнам, вирощений на фермі.', 'Пангасіус.', (15.2, 2.9, 0, 89),
@@ -1135,9 +1135,6 @@ PRODUCTS += [
     _sv('oseledets-svizh', 'Оселедець цілий свіжоморожений 400+ г', 'oseledets', 'Свіжоморожена риба: оселедець цілий (нерозібраний), 400 г і більше.',
         'Ісландія; Північно-Східна Атлантика (FAO 27).', 'Оселедець.', (17.7, 19.5, 0, 248),
         'Розморожувати в холодильнику на нижній полиці, повторно не заморожувати. Солити вдома, запікати, смажити, тушкувати; перед приготуванням випатрати.'),
-    _sv('oseledets-bg-rozsil-svizh', 'Оселедець без голови в розсолі, вакуумований, морожений', 'oseledets', 'Морожена риба: оселедець без голови, патраний, у розсолі, вакуумна упаковка, 6–9 шт/кг.',
-        'Норвегія; Північно-Східна Атлантика (FAO 27).', 'Оселедець, вода, сіль.', (17.7, 19.5, 0, 248),
-        'Розморожувати в холодильнику, повторно не заморожувати. Сировина для домашнього соління і маринування; можна запікати і смажити.'),
     _sv('skumbriya-svizh', 'Скумбрія синя без голови патрана свіжоморожена', 'skumbriya-blakytna', 'Свіжоморожена риба: скумбрія синя (тихоокеанська) без голови, патрана, з хвостом; 330–700, 700–1200 і 1200+ г.',
         'Нова Зеландія; південно-західна частина Тихого океану (FAO 81).', 'Скумбрія.', (18, 13, 0, 191),
         _S_MOR + ' Запікати, смажити, на грилі, солити і коптити вдома.'),
@@ -1182,7 +1179,6 @@ FISH.update({'stavryda-chil': {'name': 'Ставрида чилійська (п�
 
 _BATCH = {
     'oseledets-svizh': ('Síldarvinnslan hf; постачальник Norven-Scandinavia OÜ', 'Ісландія', '09.2026', '24 місяці'),
-    'oseledets-bg-rozsil-svizh': ('Fosnavaag Pelagic AS', 'Норвегія', '06.2026', '24 місяці'),
     'skumbriya-svizh': ('Te Raukura, Alexey Slobodchikov; постачальник Vela Fishing Ltd', 'Нова Зеландія', '04–05.2026', '24 місяці'),
     'putasu-svizh': ('Marine Foods Ltd', 'Нова Зеландія', '08–09.2025', '24 місяці'),
     'koriushka-svizh': ('Parana Fishing Group S.A.; постачальник JAB Bros Company (США)', 'Аргентина', '04–05.2026', '24 місяці'),
@@ -1246,7 +1242,7 @@ for _p_ in PRODUCTS:
 
 # Скан документа про якість (yakist/v/<id>/) для картки — кнопка в блоці «Поточна партія»
 _DOC = {
-    'oseledets-svizh': ['oseledets-iceland'], 'oseledets-bg-rozsil-svizh': ['oseledets-bg-rozsil-fosnavaag'], 'skumbriya-svizh': ['skumbriya-vela'],
+    'oseledets-svizh': ['oseledets-iceland'], 'skumbriya-svizh': ['skumbriya-vela'],
     'putasu-svizh': ['putasu-marine-foods'], 'koriushka-svizh': ['koriushka-parana'], 'akula-pryvyd-svizh': ['akula-pryvyd'], 'tunets-svizh': ['tunets-dai-viet'],
     'krevetka-vm-pantsyr-svizh': ['krevetka-vm-pantsyr-kangamiut'], 'ikra-oseledtsia-svizh': ['ikra-oseledtsia-pelagia'],
     'holets-okhol': ['yfk-dekl-1208'], 'losos-file-okhol': ['yfk-dekl-1208'],
@@ -1272,7 +1268,7 @@ for _p_ in PRODUCTS:
 # Район вилову для наклейки на цінник і картки (оновлювати разом з _BATCH)
 _AQ = 'аквакультура (ферма)'
 _AREA = {
-    'oseledets-svizh': 'Півн.-Східна Атлантика (FAO 27)', 'oseledets-bg-rozsil-svizh': 'Півн.-Східна Атлантика (FAO 27)', 'ikra-oseledtsia-svizh': 'Півн.-Східна Атлантика (FAO 27)',
+    'oseledets-svizh': 'Півн.-Східна Атлантика (FAO 27)', 'ikra-oseledtsia-svizh': 'Півн.-Східна Атлантика (FAO 27)',
     'skumbriya-svizh': 'Півд.-Західна Пацифіка (FAO 81)', 'putasu-svizh': 'Півд.-Західна Пацифіка (FAO 81)', 'akula-pryvyd-svizh': 'Півд.-Західна Пацифіка (FAO 81)',
     'krevetka-vm-pantsyr-svizh': 'Півн.-Західна Атлантика (FAO 21)', 'losos-file-okhol': _AQ,
     'losos-kovbasa-svizh': _AQ,
@@ -1313,6 +1309,7 @@ for _p_ in PRODUCTS:
 _MORE = {
     'pangasius-file-svizh': [(['pangasius-navico'], 'Nam Viet Corporation (NAVICO); через ТОВ «Комбінат-Черкаси»', 'Вʼєтнам', '06.04.2026', 'до 06.04.2028')],
     'losos-farsh-svizh': [(['losos-grandluka'], 'UAB «Vičiūnai ir partneriai», UAB «Frigolita»; постачальник UAB «Grandluka»', 'Литва', '01–05.2026', '12 місяців')],
+    'oseledets-matie-svizh': [(['oseledets-bg-rozsil-fosnavaag'], 'Fosnavaag Pelagic AS (у розсолі, вакуум)', 'Норвегія', '06.2026', '24 місяці')],
     'khek-svizh': [(['khek-pacific'], 'Newport LLC, Warrenton LLC; постачальник Pacific Seafood (хек тихоокеанський, MSC)', 'США', '07.2025', '24 місяці')],
     'krevetka-svizh': [(['krevetka-vannamei-santa-priscila'], 'Industrial Pesquera Santa Priscila S.A.; постачальник Norven-Scandinavia OÜ', 'Еквадор', '07–09.2026', '24 місяці')],
     'losos-shmatky-svizh': [(['losos-fram'], '1814salmon AS; експортер Fram Seafood AS', 'Норвегія', '26.02–23.06.2026', '2 роки')],
