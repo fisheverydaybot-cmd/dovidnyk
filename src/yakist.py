@@ -53,7 +53,6 @@ DOCS = [
     {'id': 'oseledets-iceland', 'title': 'Оселедець с/м цілий 400+ г — Síldarvinnslan, Ісландія', 'group': 'ryba', 'cards': ['oseledets-svizh'], 'sum': 'Clupea harengus; виготовлено 09.2026; 24 місяці, −18 °C.'},
     {'id': 'oseledets-bg-rozsil-fosnavaag', 'title': 'Оселедець матіас б/г вакуумований у розсолі с/м — Fosnavaag Pelagic, Норвегія', 'group': 'ryba', 'cards': ['oseledets-matie-svizh'], 'sum': 'Clupea harengus, 6–9 шт/кг; виготовлено 06.2026; 24 місяці, −18 °C.'},
     {'id': 'skumbriya-vela', 'title': 'Скумбрія синя с/м б/г патрана — Vela Fishing, Нова Зеландія', 'group': 'ryba', 'cards': ['skumbriya-svizh'], 'sum': 'Scomber australasicus, 330–700, 700–1200, 1200+ г; виготовлено 04–05.2026; 24 місяці, −18 °C.'},
-    {'id': 'tovstolob-sanpoint', 'title': 'Товстолоб — ТОВ «Санпоінт Україна» (Харківська обл.)', 'group': 'ryba', 'cards': ['tovstolob-okhol'], 'sum': 'Декларація виробника ТОВ «Санпоінт Україна», м. Слобожанське, Чугуївський р-н, Харківська обл.; виготовлено 02.12.2026; строк придатності 48 годин в осінньо-зимовий період, 24 години у весняно-літній; температура води при доставці і реалізації +11…+15 °C; експертний висновок № 000392 п/26 від 14.04.2026 (Харківське регіональне ДЛДСУ з питань БХП та ЗС).'},
     {'id': 'kalmar-tuby', 'title': 'Кальмар туби с/м', 'group': 'more'},
     {'id': 'krevetka', 'title': 'Креветка сира ціла с/м', 'group': 'more'},
     {'id': 'morskyi-kokteil', 'title': 'Морський коктейль', 'group': 'more'},
