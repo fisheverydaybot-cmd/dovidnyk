@@ -25,7 +25,10 @@ def wrap(dr, text, f, width):
 
 def info(p):
     """Рядки про партію для наклейки: країна, район вилову, дата виробництва (з _BATCH/_AREA у products.py)."""
-    if not p.get('batches'): return []
+    if not p.get('batches'):
+        if p['method'].startswith('Охолоджен'):     # власне охолодження (ФОП Каменецький): регіон з «Звідки»
+            return [('Звідки: ', p['origin'].split(';')[0].split(' (')[0].rstrip('.')), ('Охолоджено: ', 'ФОП Каменецький')]
+        return []
     uniq = lambda xs: '; '.join(dict.fromkeys(x for x in xs if x and not x.startswith('див.')))
     country = uniq(b[1] for b in p['batches']); date = uniq(b[2] for b in p['batches']); area = p.get('area')
     out = [('Країна: ', country)]
