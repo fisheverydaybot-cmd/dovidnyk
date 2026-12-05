@@ -1261,7 +1261,6 @@ _BATCH = {
     'forel-okhol': ('Ice Seafood AS, Lerøy Seafood (Норвегія); AquaPri (Данія)', 'Норвегія, Данія', '24–27.11.2026', '14–16 діб при 0…+2 °C'),
     'som-klariievyi-okhol': ('ТОВ «Юніверсал Фіш Компані»', 'Україна', '01.12.2026', 'до 11.12.2026 при 0…+5 °C'),
     'midii-svizh': ('Inmuebles Cataluña Ltda.; постачальник Norven-Scandinavia OÜ', 'Чилі', '01.2026', '24 місяці'),
-    'tovstolob-okhol': ('ТОВ «Санпоінт Україна», м. Слобожанське, Харківська обл.', 'Україна', '02.12.2026', '48 год (осінь–зима), 24 год (весна–літо)'),
 }
 for _p_ in PRODUCTS:
     if _p_['id'] == 'krevetka-svizh':
@@ -1311,7 +1310,7 @@ _DOC = {
     'ikra-kety-svizh': ['yfk-ikra-norven'], 'ikra-moivy-svizh': ['ikra-moivy'], 'ikra-foreli-svizh': ['yfk-ikra-norven', 'ikra-foreli-norven'], 'midii-svizh': ['midii-chili'],
     'burhery-svizh': ['burhery-palychky'], 'vakame-svizh': ['vakame'], 'dorado-okhol': ['dorada-lavrak-kilic-1126', 'dorada-okhol'],
     'lavrak-okhol': ['dorada-lavrak-kilic-1126', 'lavrak-okhol'], 'losos-okhol': ['losos-forel-okhol-1125', 'losos-okhol'], 'forel-okhol': ['losos-forel-okhol-1125', 'forel-okhol'],
-    'som-klariievyi-okhol': ['yfk-dekl-1208', 'som-klariievyi-okhol'], 'tovstolob-okhol': ['tovstolob-sanpoint'],
+    'som-klariievyi-okhol': ['yfk-dekl-1208', 'som-klariievyi-okhol'],
 }
 for _p_ in PRODUCTS:
     if _p_['id'] in _DOC:
