@@ -5,7 +5,7 @@
 #   codes.json (НЕ комітити!): {"geroiv-oon": "482915", "zinkivska": "...", ...}
 #   Скани: <магазин>--<оператор>--<документ>[--<підпис>].<jpg|png|pdf>
 #     магазин: geroiv-oon | zinkivska | honchara | mazepy | kooperatyvna
-#     оператор: tov | fop
+#     оператор: tov | fop | mormul (другий ФОП на Зіньківській)
 #     документ: rro-posv | oplomb | podatok (витяг платника ЄП / ПДВ) | yedr (свідоцтво про реєстрацію / виписка з ЄДР)
 #     підпис (необовʼязково): текст на кнопці, напр. «Каса 1»; «_» = пробіл
 import json, os, sys, base64, hashlib, hmac, re, subprocess, tempfile, glob
@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 ITER = 150000
 OPS = {  # оператор у файлі → назва в довіднику (як у SHOPS у src/app.js)
     'geroiv-oon': {'tov': 'ТОВ «ФІШ МАКСИМУМ ТРЕЙД»'},
-    'zinkivska': {'fop': 'ФОП Пелих Оксана Сергіївна'},
+    'zinkivska': {'fop': 'ФОП Пелих Оксана Сергіївна', 'mormul': 'ФОП Мормуль Сергій Михайлович'},
     'honchara': {'tov': 'ТОВ «ФІШ МАКСИМУМ ТРЕЙД»', 'fop': 'ФОП Мирний Андрій Олександрович'},
     'mazepy': {'tov': 'ТОВ «ФІШ МАКСИМУМ ТРЕЙД»', 'fop': 'ФОП Коваленко Валентина Порфирівна'},
     'kooperatyvna': {'tov': 'ТОВ «ФІШ МАКСИМУМ ТРЕЙД»', 'fop': 'ФОП Анікеєва Наталя Миколаївна'},
@@ -52,7 +52,7 @@ for shop, code in codes.items():
 n = 0
 for name in sorted(os.listdir(src)):
     base, ext = os.path.splitext(name); ext = ext.lower()
-    m = re.fullmatch(r'([a-z-]+)--(tov|fop)--([a-z-]+)(?:--(.+))?', base)
+    m = re.fullmatch(r'([a-z-]+)--([a-z0-9]+)--([a-z-]+)(?:--(.+))?', base)
     if not m or ext not in TYPES: print('пропущено:', name); continue
     shop, op, doc, label = m.groups()
     assert shop in keys, f'немає коду для {shop}'; assert op in OPS[shop], name; assert doc in DOCS, name
