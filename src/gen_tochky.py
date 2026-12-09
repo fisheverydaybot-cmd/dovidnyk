@@ -6,7 +6,7 @@
 #   Скани: <магазин>--<оператор>--<документ>[--<підпис>].<jpg|png|pdf>
 #     магазин: geroiv-oon | zinkivska | honchara | mazepy | kooperatyvna
 #     оператор: tov | fop | mormul (другий ФОП на Зіньківській)
-#     документ: rro-posv | oplomb | podatok (витяг платника ЄП / ПДВ) | yedr (свідоцтво про реєстрацію / виписка з ЄДР)
+#     документ: rro-posv | oplomb | potuzhnist (держреєстрація потужності, Держпродспоживслужба) | podatok (витяг платника ЄП / ПДВ) | yedr (свідоцтво про реєстрацію / виписка з ЄДР)
 #     підпис (необовʼязково): текст на кнопці, напр. «Каса 1»; «_» = пробіл
 import json, os, sys, base64, hashlib, hmac, re, subprocess, tempfile, glob
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -19,7 +19,7 @@ OPS = {  # оператор у файлі → назва в довіднику (
     'mazepy': {'tov': 'ТОВ «ФІШ МАКСИМУМ ТРЕЙД»', 'fop': 'ФОП Коваленко Валентина Порфирівна'},
     'kooperatyvna': {'tov': 'ТОВ «ФІШ МАКСИМУМ ТРЕЙД»', 'fop': 'ФОП Анікеєва Наталя Миколаївна'},
 }
-DOCS = ['rro-posv', 'oplomb', 'podatok', 'yedr']
+DOCS = ['rro-posv', 'oplomb', 'potuzhnist', 'podatok', 'yedr']
 TYPES = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.pdf': 'application/pdf'}
 
 src, codes_path = sys.argv[1], sys.argv[2]
