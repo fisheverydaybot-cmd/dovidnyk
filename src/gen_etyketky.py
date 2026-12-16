@@ -181,7 +181,8 @@ def bottom_block(l, ops, y, body):
         # nomass: вагу друкують ваги CAS — рядка ваги на етикетці немає
         top = ([] if l.get('nomass') else [('text', [('Вага нетто 200 г ± 5 %', False)])]) + [('field', 'Дата пакування', '', 'date'), ('field', 'Вжити до', '', 'until')]
     else:
-        top = [('field', 'Маса нетто', 'кг', 'mass'), ('field', 'Дата виготовлення', '', 'date')]
+        # mass — постійна вага (напр. банка 0,7 кг) друкується готовим текстом
+        top = [('text', [('Маса нетто: ' + l['mass'], False)]) if l.get('mass') else ('field', 'Маса нетто', 'кг', 'mass'), ('field', 'Дата виготовлення', '', 'date')]
     bottom = top + [
         ('field', 'Партія №', '', 'batch'),
         ('text', [('Виробник: ', False), (l.get('op', E.OPERATOR), True)]),
